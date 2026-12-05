@@ -1,0 +1,4 @@
+baseURL = 'https://jadarma.github.io/blog'
+
+[minify]
+minifyOutput = true

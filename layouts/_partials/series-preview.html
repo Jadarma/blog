@@ -1,16 +1,14 @@
-<article class="preview">
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    {{ with .Params.Subtitle}}
-        <em>{{ . }}</em>
-        <br>
+<div class="container series-preview">
+    <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+    {{- with .Params.Subtitle }}
+        <p>{{.}}</p>
     {{ end }}
-
-    <span class="detail post-time">
-        <i class="fa-solid fa-calendar"></i>
-        {{ dateFormat (or .Site.Params.dateFormat "2006-01-02") .Date }}
-    </span>
-    <span class="detail post-count">
-        <i class="fa-solid fa-list-ol"></i>
-        {{ .Pages.Len }} Posts
-    </span>
-</article>
+    <div class="details">
+        <span class="icon ic-calendar">
+            {{ dateFormat (or site.Params.dateFormat "2006-01-02") .Date }}
+        </span>
+        <span class="icon ic-entries">
+            {{ .Pages.Len }} Posts
+        </span>
+    </div>
+</div>

@@ -1,12 +1,4 @@
 {{ define "main" }}
-    <main class="container">
-        <div id="filter">
-            <div id="results">
-                {{ partial "filter-results" (dict "context" . "results" .Data.Pages) }}
-            </div>
-            <div id="taxonomies">
-                {{ partial "taxonomy" . }}
-            </div>
-        </div>
-    </main>
+    {{ partial "filter" . }}
+    {{ partial "filter-results" (dict "context" . "results" .Data.Pages) }}
 {{ end }}

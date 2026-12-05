@@ -1,4 +1,7 @@
+{{- if eq .Level 1 }}
+    {{ errorf "Don't use H1 headers in article bodies: # found in %s" .Page.File.Path }}
+{{- end }}
 <h{{ .Level }} id="{{ .Anchor }}">
-{{ .Text | safeHTML }}
-<a class="hanchor" href="#{{ .Anchor }}">#</a>
+    {{- .Text | safeHTML -}}
+    <a href="#{{ .Anchor }}">#</a>
 </h{{ .Level }}>

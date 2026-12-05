@@ -1,0 +1,12 @@
+{{/*
+    Renders the content as markdown in a container.
+    Not very useful if the article is in a container already.
+    Currently used only in the About section.
+    Usage:
+    {{< container >}}
+    ...
+    {{< /container >}}
+*/}}
+<div class="container">
+    {{ .Inner | markdownify }}
+</div>

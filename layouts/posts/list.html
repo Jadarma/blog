@@ -1,15 +1,13 @@
 {{ define "main" }}
-    <main class="container thin">
-        <h1>Posts</h1>
-
-        {{ range .Data.Pages.GroupByDate "2006" }}
-            <h2 class="posts-year">{{ .Key }}</h2>
+    {{ range .Data.Pages.GroupByDate "2006" }}
+        <div class="container yearly-archive">
+            <h1>{{ .Key }}</h1>
             {{ range .Pages }}
-                <article class="minimal">
-                    <a href="{{ .Permalink }}" class="post-link">{{ .Title }}</a>
-                    <span class="post-date">{{ dateFormat (or .Site.Params.dateFormat "2006-01-02") .Date }}</span>
+                <article>
+                    <a href="{{ .Permalink }}">{{ .Title }}</a>
+                    <small>{{ dateFormat site.Params.dateFormat .Date }}</small>
                 </article>
             {{ end }}
-        {{ end }}
-    </main>
+        </div>
+    {{ end }}
 {{ end }}

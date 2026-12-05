@@ -1,0 +1,90 @@
+// Some extra CSS that helps but I don't know where to plop it.
+@use 'layout';
+@use 'color';
+
+.details {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 layout.$padding-small;
+  font-size: max(12px, 0.7rem);
+  color: color.$fg-muted;
+
+  a:not(:hover) {
+    color: color.$fg-muted;
+  }
+}
+
+.container {
+  background: color.$bg-variant;
+  padding: 1rem;
+
+  :first-child:not(img) {
+    margin-top: 0;
+  }
+
+  :last-child {
+    margin-bottom: 0;
+  }
+
+  & + .container {
+    margin-top: layout.$padding;
+  }
+
+  @include layout.for-min-size("m") {
+    border-radius: layout.$padding-small;
+  }
+}
+
+.icon::before {
+  display: inline-block;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  font: var(--fa-font-solid);
+  padding-right: 0.25em;
+}
+
+.ic-calendar::before {
+  content: '\f133'; // fa-calendar
+}
+
+.ic-entries::before {
+  content: '\f03a'; // fa-list
+}
+
+.ic-words::before {
+  content: '\f5ad'; // fa-pen-nib
+}
+
+.ic-duration::before {
+  content: '\f252'; // fa-hourglass-half
+}
+
+.ic-series::before {
+  content: '\f5fd'; // fa-layer-group
+}
+
+.ic-category::before {
+  content: '\f1b3'; // fa-cubes
+}
+
+.ic-tags::before {
+  content: '\f02c'; // fa-tags
+}
+
+div#error404 {;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+
+  @include layout.for-size("s") {
+    align-items: stretch;
+  }
+
+  h1 {
+    color: color.$red;
+  }
+}

@@ -1,0 +1,88 @@
+@use 'color';
+@use 'layout';
+@use 'fonts';
+@use 'animation';
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: center;
+
+  @include layout.for-min-size("l") {
+    text-align: start;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+footer > #copyright {
+  small {
+    color: color.$fg-muted;
+
+    a:not(:hover) {
+      color: color.$fg-base;
+    }
+  }
+}
+
+footer > #socials {
+  user-select: none;
+  font-size: 1.5rem;
+
+  // Make icons bounce while hovered. Pick me!
+  @include animation.with-motion {
+    a:hover > i {
+      animation: fa-bounce 1s infinite linear;
+    }
+  }
+
+  // Custom colors for social icons.
+  .fa-github, .fa-steam {
+    color: color.$fg-variant;
+  }
+
+  .fa-signal-messenger, .fa-discord {
+    color: color.$blue;
+  }
+
+  .fa-reddit {
+    color: color.$orange;
+  }
+
+  // Display tooltips for the handles.
+  [data-tooltip] {
+    position: relative;
+
+    &:hover::after {
+      display: inline-block;
+      transform: translateX(-50%) translateY(-100%) scale(1);
+    }
+
+    &::after {
+      display: inline-block;
+      position: absolute;
+      left: 50%;
+      top: -0.25rem;
+      transform: translateX(-50%) translateY(-100%) scale(0);
+      padding-block: 0.25em;
+      padding-inline: layout.$padding-small;
+      border-radius: layout.$padding-small;
+      content: attr(data-tooltip);
+      width: max-content;
+      font: fonts.$heading;
+      font-weight: bold;
+      font-size: 1rem;
+      color: color.$fg-highlight;
+      background: color.$bg-select;
+
+      @include animation.with-motion {
+        transform-origin: bottom center;
+        transition: 150ms transform ease-in;
+      }
+    }
+  }
+}

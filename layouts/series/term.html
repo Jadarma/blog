@@ -1,12 +1,9 @@
 {{ define "main" }}
-    <main class="container thin">
-        <h1 id="page-title">{{ .Title }}</h1>
-        <p id="page-subtitle">{{ .Params.subtitle }}</p>
-
+    <div class="container">
+        <h1>{{ .Title }}</h1>
         {{ .Content }}
-        <hr>
-        {{ range .Pages.ByDate }}
-            {{ partial "article-preview" . }}
-        {{ end }}
-    </main>
+    </div>
+    {{- range .Pages.ByDate }}
+        {{ partial "article-preview" . }}
+    {{ end }}
 {{ end }}

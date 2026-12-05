@@ -1,0 +1,69 @@
+// Formats some basic HTML tags, useful everywhere.
+@use 'layout';
+@use 'color';
+@use 'fonts';
+
+:root {
+  background: color.$bg-base;
+  color: color.$fg-base;
+}
+
+a {
+  color: color.$accent;
+  text-decoration: none;
+  padding-inline: 0;
+  margin-inline: 0;
+
+  &:hover {
+    color: color-mix(in oklch, color.$accent, white 20%);
+  }
+}
+
+blockquote {
+  border-left: 4px solid color.$fg-muted;
+  padding-left: 0.5em;
+}
+
+code, pre, kbd, samp {
+  font-family: fonts.$mono;
+}
+
+del {
+  color: color.$fg-muted;
+  text-decoration-thickness: 0.1em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: fonts.$heading;
+  color: color.$fg-highlight;
+}
+
+hr {
+  color: color.$fg-muted;
+}
+
+ins {
+  background: color.$green;
+  color: color.$bg-variant;
+  padding-inline: 0.25em;
+  border-radius: 0.25em;
+  text-decoration: none;
+}
+
+mark {
+  background: color.$accent;
+  color: color.$bg-variant;
+  padding-inline: 0.25em;
+  border-radius: 0.25em;
+  text-decoration: none;
+}
+
+strong {
+  font-weight: 700;
+  color: color.$fg-variant;
+}
+
+sub, sup {
+  line-height: 0;
+  font-size: 0.6em;
+}

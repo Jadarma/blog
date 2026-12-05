@@ -1,0 +1,74 @@
+[[menus.main]]
+name = 'Home'
+pageRef = '/'
+weight = 10
+[menus.main.params]
+icon = 'fa-home'
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 20
+[menus.main.params]
+icon = 'fa-newspaper'
+
+[[menus.main]]
+name = 'Series'
+pageRef = '/series'
+weight = 30
+[menus.main.params]
+icon = 'fa-layer-group'
+
+[[menus.main]]
+name = 'Filter'
+pageRef = '/filter'
+weight = 40
+[menus.main.params]
+icon = 'fa-filter'
+
+[[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 50
+[menus.main.params]
+icon = 'fa-circle-info'
+
+[[menus.social]]
+name = 'GitHub'
+url = 'https://github.com/Jadarma'
+weight = 10
+[menus.social.params]
+handle = 'Jadarma'
+icon = 'fa-github'
+
+[[menus.social]]
+name = 'Signal'
+url = 'https://signal.org'
+weight = 20
+[menus.social.params]
+handle = 'Jadarma.96'
+icon = 'fa-signal-messenger'
+
+[[menus.social]]
+name = 'Reddit'
+url = 'https://reddit.com/u/Jadarma'
+weight = 30
+[menus.social.params]
+handle = 'u/Jadarma'
+icon = 'fa-reddit'
+
+[[menus.social]]
+name = 'Discord'
+url = 'https://discord.com/users/66196970238115840'
+weight = 40
+[menus.social.params]
+handle = 'jadarma'
+icon = 'fa-discord'
+
+[[menus.social]]
+name = 'Steam'
+url = 'https://steamcommunity.com/id/Jadarma'
+weight = 50
+[menus.social.params]
+handle = 'Jadarma'
+icon = 'fa-steam'

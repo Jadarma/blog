@@ -1,26 +1,19 @@
-@use "colors" as color;
-
 /* CUSTOM CHROMA THEME ----------------------------------------------------------------------------------------------*/
 /* Done manually, because I need me my IDE consistency.                                                              */
-/* Designed to be paired with the Base16 Theme defined in `colors.scss`.                                              */
+/* Designed to be paired with the theme defined in `color.scss`.                                              */
 /* ------------------------------------------------------------------------------------------------------------------*/
-
-/* Make Pico code blocks consistent with theme. */
-:root {
-  --pico-code-color: color.$fg !important;
-  --pico-code-backgroud-color: color.$bg !important;
-}
+@use "color";
 
 .chroma {
   /* @formatter:off */
-  /* PreWrapper               */  color: color.$fg; background-color: color.$bg;
+  /* PreWrapper               */  color: color.$fg-base; background-color: color.$bg-variant;
   /* Other                    */ .x  { }
-  /* Error                    */ .err { color: color.$bg; background-color: color.$error; font-weight: bold; }
+  /* Error                    */ .err { color: color.$bg-base; background-color: color.$red; font-weight: bold; }
   /* CodeLine                 */ .cl { }
   /* LineLink                 */ .lnlinks { outline: none; text-decoration: none; color: inherit; }
   /* LineTableTD              */ .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
   /* LineTable                */ .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
-  /* LineHighlight            */ .hl { color: color.$fg-light; background-color: color.$bg-selection; }
+  /* LineHighlight            */ .hl { color: color.$fg-highlight; background-color: color.$bg-highlight; }
   /* LineNumbersTable         */ .lnt { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em; color: color.$fg-muted; }
   /* LineNumbers              */ .ln { white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.4em; padding: 0 0.4em 0 0.4em; color: color.$fg-muted; }
   /* Line                     */ .line { display: flex; }
@@ -45,7 +38,7 @@
   /* NameLabel                */ .nl { color: color.$blue; font-weight: bold; }
   /* NameNamespace            */ .nn { }
   /* NameOther                */ .nx { }
-  /* NameProperty             */ .py { color: color.$fg-light; font-weight: bold; }
+  /* NameProperty             */ .py { color: color.$fg-variant; font-weight: bold; }
   /* NameTag                  */ .nt { color: color.$red; }
   /* NameVariable             */ .nv { color: color.$orange; }
   /* NameVariableClass        */ .vc { color: color.$orange; }
@@ -86,16 +79,16 @@
   /* CommentPreproc           */ .cp { color: color.$purple; font-weight: bold; }
   /* CommentPreprocFile       */ .cpf { font-weight: bold; }
   /* Generic                  */ .g  { }
-  /* GenericDeleted           */ .gd { color: color.$red; background-color: color.$bg-selection; }
+  /* GenericDeleted           */ .gd { color: color.$red; background-color: color.$bg-highlight; }
   /* GenericEmph              */ .ge { font-style: italic; }
-  /* GenericError             */ .gr { color: color.$error; }
+  /* GenericError             */ .gr { color: color.$red; }
   /* GenericHeading           */ .gh { color: color.$blue; font-weight: bold; }
-  /* GenericInserted          */ .gi { color: color.$green; background-color: color.$bg-selection; }
-  /* GenericOutput            */ .go { color: color.$fg-dark; }
-  /* GenericPrompt            */ .gp { color: color.$fg-dark; }
+  /* GenericInserted          */ .gi { color: color.$green; background-color: color.$bg-highlight; }
+  /* GenericOutput            */ .go { color: color.$fg-muted; }
+  /* GenericPrompt            */ .gp { color: color.$fg-muted; }
   /* GenericStrong            */ .gs { font-weight: bold; }
   /* GenericSubheading        */ .gu { color: color.$blue; }
-  /* GenericTraceback         */ .gt { color: color.$error; }
+  /* GenericTraceback         */ .gt { color: color.$red; }
   /* GenericUnderline         */ .gl { text-decoration: underline; }
   /* TextWhitespace           */ .w  { }
   /* @formatter:on */

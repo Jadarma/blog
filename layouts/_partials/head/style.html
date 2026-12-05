@@ -1,0 +1,55 @@
+{{- /* Adds theme-related information in <head>. */}}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /*
+  The website supports native light-dark themes that follow the system.
+  Disable the popular darkreader-extension for it.
+*/}}
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+{{- /*
+  Include the custom SCSS theme.
+  For production use, enable minification, and disable sourcemaps.
+*/}}
+{{- $opts := dict
+"transpiler" "dartsass"
+"outputStyle" (cond hugo.IsProduction "compressed" "expanded")
+"sourceMap" (cond hugo.IsProduction "none" "linked")
+}}
+{{- with resources.Get "css/style.scss" | css.Sass $opts | fingerprint }}
+    <link rel="stylesheet"
+          href="{{ .RelPermalink }}"
+          integrity="{{ .Data.Integrity }}"
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+{{- end }}
+{{- /* Fonts */}}
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css"
+      integrity="sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css"
+      integrity="sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css"
+      integrity="sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=jetbrains-mono:400,400i,700,700i"
+      integrity="sha512-EUp2L2ONPrkt6Qh9e820b6Qyzoqs3KBvASxgglkDr1rPHjoDHN4kUVRqUmWR9fCcrVzF8BFu99h0RBVYM4jFlQ=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=lato:400,400i,700,700i"
+      integrity="sha512-6mdgbX7R6fwAC83Rhb17yxc4tdroxC3xnskIs5XWvjbVldfdgGoGJ3Xw1J2XscKF7Ra0QQt41YLX+d97MhnPhA=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=dm-sans:400,400i,700,700i"
+      integrity="sha512-8QIW3hafzAiU7MhLPOmjcfSRknXk9I0MbefuNvORl3t70/Q3KPX99RnnPIcYJ0tqh39SB+6C+lRE6wCow2VmDQ=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet"
+      href="https://fonts.bunny.net/css?family=noto-color-emoji:400"
+      integrity="sha512-R/CtNKuhLKkIdUWWnOdZbwTvN5MTJ7/zOQNElefba6l4sxMBhuB2KACvzcbe5X4oFGLJTifb/Nl7Ja72ryYatQ=="
+      crossorigin="anonymous" referrerpolicy="no-referrer">

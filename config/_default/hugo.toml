@@ -1,0 +1,41 @@
+title = "Jadarma's Blog"
+copyright = "© 2026 Dan Cîmpianu"
+
+# Configure language.
+defaultContentLanguage = 'en-US'
+[languages.en-US]
+label = 'English'
+locale = 'en-US'
+direction = 'ltr'
+weight = 0
+
+# Set the number of posts per filter page.
+[pagination]
+pagerSize = 10
+
+# Adjust URL structure.
+[permalinks]
+[permalinks.page]
+posts = '/posts/:year/:month/:slug'
+[permalinks.term]
+series = '/series/:slug'
+tags = '/filter/tag/:slug'
+category = '/filter/category/:slug'
+
+[taxonomies]
+category = 'category'
+tag = 'tags'
+series = 'series'
+
+# Enable RSS for the main index only.
+[outputs]
+home = ['html', 'rss']
+section = ['html']
+taxonomy = ['html']
+term = ['html']
+
+[build]
+useResourceCacheWhen = 'never'
+
+[build.cleanDestinationDir]
+enable = true

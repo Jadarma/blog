@@ -1,39 +1,33 @@
-@use "sass:map";
+// Configures settings for the main reactive layout and breakpoints.
+// Exports layout-related utils and constants.
+@use 'sass:map';
 
-$min-width: 320px;
-$padding: 16px;
-
-$breakpoints-min: (
-  "xs": 0px,
-  "s": 578px,
-  "m": 768px,
-  "l": 1024px,
-  "xl": 1280px,
-  "xxl": 1536px,
+$_min-width: 320px;
+$_max-width: 60rch;
+$_breakpoints-min: (
+        "s": 0px,
+        "m": 578px,
+        "l": 768px,
 );
-
-$breakpoints-max: (
-  "xs": 577px,
-  "s": 767px,
-  "m": 1023px,
-  "l": 1279px,
-  "xl": 1535px,
-  "xxl": 9999px,
+$_breakpoints-max: (
+        "s": 577px,
+        "m": 767px,
+        "l": 9999px,
 );
 
 /* Validates the $size is a valid responsive breakpoint. */
 @mixin _check-size($size) {
-  @if map.has-key($breakpoints-min, $size) {
+  @if map.has-key($_breakpoints-min, $size) {
     @content
   } @else {
-    @error "Size was #{$size}, but must be one of: xs, s, m, l, xl, xxl"
+    @error "Size was #{$size}, but must be one of: s, m, l"
   }
 }
 
 /* Applies the content if the size is fitting exactly. */
 @mixin for-size($size) {
   @include _check-size($size) {
-    @media only screen and (min-width: map.get($breakpoints-min, $size)) and (max-width: map.get($breakpoints-max, $size)) {
+    @media only screen and (min-width: map.get($_breakpoints-min, $size)) and (max-width: map.get($_breakpoints-max, $size)) {
       @content
     }
   }
@@ -42,7 +36,7 @@ $breakpoints-max: (
 /* Applies the content if the size is at least this. */
 @mixin for-min-size($size) {
   @include _check-size($size) {
-    @media only screen and (min-width: map.get($breakpoints-min, $size)) {
+    @media only screen and (min-width: map.get($_breakpoints-min, $size)) {
       @content
     }
   }
@@ -51,19 +45,47 @@ $breakpoints-max: (
 /* Applies the content if the size is at most this. */
 @mixin for-max-size($size) {
   @include _check-size($size) {
-    @media only screen and (max-width: map.get($breakpoints-max, $size)) {
+    @media only screen and (max-width: map.get($_breakpoints-max, $size)) {
       @content
     }
   }
 }
 
-/* Applies the content if the size is between the range. */
-@mixin for-size-range($low, $high) {
-  @include _check-size($low) {
-    @include _check-size($high) {
-      @media only screen and (min-width: map.get($breakpoints-min, $low)) and (max-width: map.get($breakpoints-max, $high)) {
-        @content
-      }
-    }
+// Variables for external use.
+:root {
+  --padding: clamp(16px, 1rem, 24px);
+  --padding-small: calc(var(--padding) / 2);
+}
+
+$padding: var(--padding);
+$padding-small: var(--padding-small);
+
+// Configure the main containers for reactive scaling.
+body {
+  min-height: 100dvh;
+  min-width: $_min-width;
+  max-width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+header, footer {
+  margin: $padding;
+}
+
+main {
+  min-width: 0;
+}
+
+// On non-small screens, main container omits side margins to save space.
+// Add them for larger screens, and limit the inner content to 60 characters.
+// The four times padding comes from two body margins, and two main paddings.
+@include for-min-size("m") {
+  body {
+    max-width: calc(4 * $padding + 60ch);
+  }
+  main {
+    margin-inline: $padding;
   }
 }

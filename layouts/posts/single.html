@@ -1,45 +1,47 @@
 {{ define "main" }}
-    <main class="container thin">
-        <article class="single">
-            <div class="meta">
-                <h1 id="page-title">{{ .Title }}</h1>
-                <span class="detail post-time">
-                    <i class="fa-solid fa-calendar"></i>
+    <article id="article-content" class="container">
+        <div id="article-header">
+            {{- with .Resources.Get "thumb.webp" }}
+                <img src="{{ .RelPermalink }}" alt="Thumbnail."/>
+            {{ end }}
+            <h1>{{ .Title }}</h1>
+            <div class="details">
+                <span class="icon ic-calendar">
                     {{ dateFormat (or .Site.Params.dateFormat "2006-01-02") .Date }}
                 </span>
-                <span class="detail word-count">
-                    <i class="fa-solid fa-pen-nib"></i>
+                <span class="icon ic-words">
                     {{ .WordCount }} words
                 </span>
-                <span class="detail read-time">
-                    <i class="fa-solid fa-hourglass-half"></i>
+                <span class="icon ic-duration">
                     {{ .ReadingTime }} min
                 </span>
             </div>
+            <p>{{ .Description }}</p>
             <hr>
-
-            {{ .Content }}
-
-            <div class="taxonomy">
-                <hr>
-                {{ range first 1 (.GetTerms "series") }}
-                    <i class="fa-solid fa-layer-group"></i>
-                    Series: Part Of <a class="contrast" href="{{ .RelPermalink }}">{{ .Title }}</a>
-                    <br>
-                {{ end }}
-                {{ range first 1 (.GetTerms "category") }}
-                    <i class="fa-solid fa-cubes"></i>
-                    Category: <a class="contrast" href="{{ .RelPermalink }}">{{ .Name }}</a>
-                    <br>
-                {{ end }}
-                {{ with .GetTerms "tags" }}
-                    <i class="fa-solid fa-tags"></i>
+        </div>
+        {{ .Content }}
+        <hr>
+        <div id="article-footer" class="details">
+            {{ range first 1 (.GetTerms "series") }}
+                <span class="icon ic-series">
+                    Series: Part of
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </span>
+            {{ end }}
+            {{ range first 1 (.GetTerms "category") }}
+                <span class="icon ic-category">
+                    Category:
+                    <a href="{{ .RelPermalink }}">{{ .Name }}</a>
+                </span>
+            {{ end }}
+            {{ with .GetTerms "tags" }}
+                <span class="icon ic-tags">
                     Tags:
                     {{ range . }}
-                        <a class="contrast" href="{{ .RelPermalink }}">{{ .Name }}</a>
+                        <a href="{{ .RelPermalink }}">{{ .Name }}</a>
                     {{ end }}
-                {{ end }}
-            </div>
-        </article>
-    </main>
+                </span>
+            {{ end }}
+        </div>
+    </article>
 {{ end }}

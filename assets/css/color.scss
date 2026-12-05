@@ -1,0 +1,64 @@
+// Material theme based on palette from https://github.com/ntpeters/base16-materialtheme-scheme.
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-base: #1B2529;
+    --color-bg-variant: #263238;
+    --color-bg-highlight: #2E3C43;
+    --color-bg-select: #314549;
+
+    --color-fg-base: #B2CCD6;
+    --color-fg-variant: #EEFFFF;
+    --color-fg-highlight: #FFFFFF;
+    --color-fg-muted: #546E7A;
+
+    --color-accent: #16A085;
+    --color-red: #F07178;
+    --color-orange: #F78C6C;
+    --color-yellow: #FFCB6B;
+    --color-green: #C3E88D;
+    --color-cyan: #89DDFF;
+    --color-blue: #82AAFF;
+    --color-purple: #C792EA;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-base: #E7EAEC;
+    --color-bg-variant: #FAFAFA;
+    --color-bg-highlight: #E7EAEC;
+    --color-bg-select: #CCEAE7;
+
+    --color-fg-base: #485254;
+    --color-fg-variant: #263238;
+    --color-fg-highlight: #000000;
+    --color-fg-muted: #727c7e;
+
+    --color-accent: #047878;
+    --color-red: #E53935;
+    --color-orange: #F76D47;
+    --color-yellow: #FFB62C;
+    --color-green: #91B859;
+    --color-cyan: #39ADB5;
+    --color-blue: #6182B8;
+    --color-purple: #7C4DFF;
+  }
+}
+
+// Variables to use in other SCSS files.
+$bg-base: var(--color-bg-base);
+$bg-variant: var(--color-bg-variant);
+$bg-highlight: var(--color-bg-highlight);
+$bg-select: var(--color-bg-select);
+$fg-base: var(--color-fg-base);
+$fg-variant: var(--color-fg-variant);
+$fg-highlight: var(--color-fg-highlight);
+$fg-muted: var(--color-fg-muted);
+$accent: var(--color-accent);
+$red: var(--color-red);
+$orange: var(--color-orange);
+$yellow: var(--color-yellow);
+$green: var(--color-green);
+$cyan: var(--color-cyan);
+$blue: var(--color-blue);
+$purple: var(--color-purple);

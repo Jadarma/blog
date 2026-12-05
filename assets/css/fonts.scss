@@ -1,0 +1,21 @@
+@use 'layout';
+
+// Font resources are imported in `layouts/_partials/head/style.html`.
+:root {
+  --font-emoji: 'Noto Color Emoji', 'Font Awesome 7 Free', 'Font Awesome 7 Brands';
+  --font-normal: 'Lato', system-ui, var(--font-emoji), sans-serif;
+  --font-heading: 'DM Sans', system-ui, var(--font-emoji), sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, var(--font-emoji), monospace;
+
+  //noinspection CssNoGenericFontName
+  font-family: var(--font-normal);
+  font-weight: 400;
+  font-size: clamp(16px, 100%, 24px);
+  @include layout.for-min-size("m") {
+    font-size: max(24px, 100%);
+  }
+}
+
+$normal: var(--font-normal);
+$heading: var(--font-heading);
+$mono: var(--font-mono);

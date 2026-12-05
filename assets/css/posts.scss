@@ -1,0 +1,103 @@
+@use 'layout';
+@use 'color';
+
+.yearly-archive {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$padding;
+
+  h1 {
+    margin: 0;
+
+    &:after {
+      content: "";
+      display: block;
+      width: 100%;
+      border-bottom: 1px solid color.$fg-muted;
+    }
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: color.$fg-base;
+    font-style: italic;
+    min-width: fit-content;
+  }
+
+  @include layout.for-min-size("l") {
+    article {
+      width: 100%;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: layout.$padding;
+    }
+  }
+}
+
+article.preview {
+
+  display: grid;
+  grid-template-areas:
+    "thumb"
+    "title"
+    "summary"
+    "details";
+  gap: layout.$padding-small;
+  grid-template-rows: auto 1fr auto;
+
+  align-items: start;
+
+  > a > img {
+    width: 100%;
+    height: auto;
+    max-height: 315px;
+    object-fit: cover;
+    border-radius: layout.$padding-small;
+    justify-self: center;
+
+    // On narrow screens, break out the thumbnail so it covers the padding of the article container.
+    @include layout.for-size("s") {
+      border-radius: 0;
+      width: calc(100% + 2 * layout.$padding);
+      margin: calc(layout.$padding * -1) calc(layout.$padding * -1) layout.$padding-small;
+    }
+  }
+
+  > a {
+    grid-area: thumb;
+  }
+
+  > h1 {
+    grid-area: title;
+    margin: 0;
+    font-size: 1.20em;
+  }
+
+  > span {
+    grid-area: summary;
+  }
+
+  > div.details {
+    grid-area: details;
+  }
+
+  // On wide screens, switch to list-item view.
+  @include layout.for-min-size("l") {
+    grid-template-columns: 1fr min(450px, 40%);
+    grid-template-areas:
+      "title thumb"
+      "summary thumb"
+      "details thumb";
+  }
+}
+
+div.series-preview {
+  h1 {
+    font-size: 1.25em;
+  }
+}

@@ -1,0 +1,8 @@
+{{/* Sets all the <head> properties for every page. */}}
+<head>
+    <meta charset="utf-8">
+    <title>{{ cond .IsHome site.Title (printf "%s | %s" .Title site.Title)}}</title>
+    <link rel="icon" href="{{ relURL "favicon.ico" }}" sizes="16x16 32x32 48x48">
+    {{ partialCached "head/style" . }}
+    {{ partial "head/opengraph" . }}
+</head>

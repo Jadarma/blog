@@ -1,42 +1,39 @@
-<article class="preview">
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p class="summary">
-        {{ .Summary }}
-        {{ if .Truncated }}
-            <a href="{{ .RelPermalink }}">Read more...</a>
+<article class="container preview">
+
+    <a href="{{ .RelPermalink }}">
+        {{- with .Resources.Get "thumb.webp" }}
+            <img src="{{ .RelPermalink }}" alt="Post thumbnail."/>
+        {{ else }}
+            <img src="{{ (resources.Get "img/default_thumb.webp").RelPermalink }}"
+                 alt="An uninteresting placeholder image since this article does not have its own thumbnail."/>
         {{ end }}
-    </p>
+    </a>
 
-    <span class="detail post-time">
-        <i class="fa-solid fa-calendar"></i>
-        {{ dateFormat (or .Site.Params.dateFormat "2006-01-02") .Date }}
-    </span>
-    <span class="detail word-count">
-        <i class="fa-solid fa-pen-nib"></i>
-        {{ .WordCount }} words
-    </span>
-    <span class="detail read-time">
-        <i class="fa-solid fa-hourglass-half"></i>
-        {{ .ReadingTime }}
-        min
-    </span>
+    <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+    <span>{{ or .Description .Summary }}</span>
 
-    {{ if isset .Params "category" }}
-        <span class="detail category">
-            <i class="fa-solid fa-cubes"></i>
-            <a class="secondary" href="{{ .Site.BaseURL }}filter/category/{{ .Params.category }}">
-                {{ .Params.category }}
-            </a>
+    <div class="details">
+        <span class="icon ic-calendar">
+            {{ dateFormat (or .Site.Params.dateFormat "2006-01-02") .Date }}
         </span>
-    {{ end }}
-
-    {{ if and (isset .Params "tags") (gt (.Params.tags | len) 0) }}
-        <span class="detail tags">
-            <i class="fa-solid fa-tags"></i>
-            {{ range .Params.tags | first 5 }}
-                <a class="secondary" href="{{ $.Site.BaseURL }}filter/tag/{{.}}">{{.}}</a>
-            {{ end }}
-            {{ if gt (.Params.tags | len) 5 }}…{{ end }}
+        <span class="icon ic-words">
+            {{ .WordCount }} words
         </span>
-    {{ end }}
+        <span class="icon ic-duration">
+            {{ .ReadingTime }} min
+        </span>
+        {{- with index (.GetTerms "category") 0 }}
+            <span class="icon ic-category">
+                <a href="{{ site.BaseURL }}filter/category/{{ . }}">{{ .Name }}</a>
+            </span>
+        {{ end }}
+        {{ with .GetTerms "tags" }}
+            <span class="icon ic-tags">
+                {{- range . | first 5 }}
+                    <a href="{{ site.BaseURL }}filter/tag/{{.Name}}">{{ .Name }}</a>
+                {{ end }}
+                {{ if gt (len .) 5 }}…{{ end }}
+            </span>
+        {{ end }}
+    </div>
 </article>

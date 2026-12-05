@@ -1,0 +1,47 @@
+<div id="filters" class="container">
+    <div id="filters-categories">
+        <h3 class="icon ic-category">Categories</h3>
+        {{ $selected := "" }}
+        {{ if and .IsBranch (eq .Type "category") }}
+            {{ $selected = .Data.Term }}
+        {{ end }}
+        <ul>
+            {{ range site.Taxonomies.category.Alphabetical }}
+                <li>
+                    {{ $isSelected := eq $selected .Term }}
+                    {{ $title := .Term | strings.Title }}
+                    <a href="{{ .Page.Permalink }}"
+                       {{ if $isSelected }}aria-current="page" class="bold"{{ end }}>
+                        {{  if $isSelected }}
+                            <strong>{{ $title }}</strong>
+                        {{ else }}
+                            {{ $title }}
+                        {{ end }}
+                        <sup>({{ .Count }})</sup>
+                    </a>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+    <div id="filters-tags">
+        <h3 class="icon ic-tags">Tags</h3>
+        <div>
+            {{ $selected := "" }}
+            {{ if and .IsBranch (eq .Type "tags") }}
+                {{ $selected = .Data.Term }}
+            {{ end }}
+            {{ range site.Taxonomies.tags.Alphabetical }}
+                {{ $isSelected := eq $selected .Term }}
+                <a href="{{ .Page.Permalink }}"
+                   {{ if $isSelected }}aria-current="page"{{ end }}>
+                    {{  if $isSelected }}
+                        <strong>{{ .Term }}</strong>
+                    {{ else }}
+                        {{ .Term }}
+                    {{ end }}
+                    <sup>({{ .Count }})</sup>
+                </a>
+            {{ end }}
+        </div>
+    </div>
+</div>

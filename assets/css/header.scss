@@ -1,0 +1,103 @@
+@use 'color';
+@use 'layout';
+@use 'fonts';
+@use 'animation';
+
+header {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: layout.$padding;
+
+  font-family: fonts.$heading;
+  font-weight: bold;
+  user-select: none;
+
+  #logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+
+    > a {
+      font-weight: bold;
+      font-size: 2rem;
+      color: color.$fg-highlight;
+      text-decoration: none;
+    }
+
+    > img {
+      width: 96px;
+      height: 96px;
+      image-rendering: pixelated;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: layout.$padding-small;
+
+    > a {
+      flex-grow: 1;
+      padding: layout.$padding-small;
+      text-align: center;
+      text-decoration: none;
+      background: color.$bg-variant;
+      border-radius: layout.$padding-small;
+
+      > span {
+        display: none;
+      }
+
+      // Pretty pretty colors! But a lot of boilerplate...
+      /* @formatter:off */
+      &:nth-child(1)       { color: color.$red;     background-color: color.$bg-variant; }
+      &:nth-child(1):hover { color: color.$bg-base; background-color: color.$red; }
+      &:nth-child(2)       { color: color.$green;   background-color: color.$bg-variant; }
+      &:nth-child(2):hover { color: color.$bg-base; background-color: color.$green; }
+      &:nth-child(3)       { color: color.$yellow;  background-color: color.$bg-variant; }
+      &:nth-child(3):hover { color: color.$bg-base; background-color: color.$yellow; }
+      &:nth-child(4)       { color: color.$blue;    background-color: color.$bg-variant }
+      &:nth-child(4):hover { color: color.$bg-base; background-color: color.$blue; }
+      &:nth-child(5)       { color: color.$purple;  background-color: color.$bg-variant; }
+      &:nth-child(5):hover { color: color.$bg-base; background-color: color.$purple; }
+      @media screen and (prefers-color-scheme: light) { box-shadow: 28px var(--pico-box-shadow); }
+      /* @formatter:on */
+    }
+
+    //Small screens should hide the label.
+    @include layout.for-max-size("m") {
+      > a > span {
+        display: none;
+      }
+    }
+  }
+
+  @include layout.for-min-size("l") {
+    #logo {
+      flex-direction: row;
+    }
+    nav > a > span {
+      display: inline-block;
+    }
+  }
+
+  // Animate hover effects if allowed.
+  @include animation.with-motion {
+    nav > a {
+      transition: background-color 0.25s;
+
+      &:hover > i {
+        animation: fa-beat 0.5s normal linear;
+      }
+    }
+  }
+}

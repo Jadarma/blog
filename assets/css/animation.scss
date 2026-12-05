@@ -1,0 +1,6 @@
+/* Applies the content, only if the user did not ask for reduced motion. */
+@mixin with-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content
+  }
+}

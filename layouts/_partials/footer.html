@@ -1,43 +1,42 @@
-<hr>
-<footer class="container">
-
-    <div class="copyright">
-        <a class="secondary"
-           property="dct:title"
-           rel="cc:attributionURL"
-           href="{{ .Site.BaseURL }}">Jadarma's Blog</a>
-        <a class="contrast"
-           href="{{ .Site.BaseURL }}index.xml"><i class="fa-solid fa-rss"></i></a>
-        <br>
+{{- /* Displays the footer on every page, containing copyright information, RSS, and social links. */}}
+<footer>
+    <div id="copyright"
+         xmlns:cc="https://creativecommons.org/ns#"
+         xmlns:dct="https://purl.org/dc/terms/">
+        <strong>
+            <a href="{{ site.BaseURL }}" rel="cc:attributionURL" property="dct:title">
+                {{ site.Title }}
+            </a>
+            <a href="{{ absURL "index.xml" }}">
+                <i class="fa-solid fa-rss"></i>
+            </a>
+            <br>
+        </strong>
         <small>
-            &copy; 2026
-            <a class="secondary" property="cc:attributionName"
+            &copy; {{ site.Params.License.InceptionYear }}-{{ now.Year }}
+            <a href="{{ site.Params.License.AuthorLink }}"
                rel="cc:attributionURL dct:creator"
-               href="https://github.com/Jadarma">Dan Cîmpianu</a>.
+               property="cc:attributionName">
+                {{ site.Params.License.AuthorFirstname }} {{ site.Params.License.AuthorLastname }}
+            </a>
+            .
             <br>
             Licensed under
-            <a class="secondary"
-               href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank"
-               rel="license noopener noreferrer">CC BY-SA 4.0</a>.
+            <a href="{{ site.Params.License.Link }}"
+               rel="license noopener noreferrer"
+               target="_blank">
+                {{ site.Params.License.Name }}
+            </a>
+            .
         </small>
     </div>
-
-    <div class="socials">
-        <a data-tooltip="Jadarma" title="Github: Jadarma" href="https://github.com/Jadarma">
-            <i class="fa-brands fa-github"></i>
-        </a>
-        <a data-tooltip="Jadarma.96" title="Singal: Jadarma.96" href="https://signal.org">
-            <i class="fa-brands fa-signal-messenger"></i>
-        </a>
-        <a data-tooltip="u/Jadarma" title="Reddit: u/Jadarma" href="https://reddit.com/u/Jadarma">
-            <i class="fa-brands fa-reddit"></i>
-        </a>
-        <a data-tooltip="jadarma" title="Discord: jadarma" href="https://discord.com/users/66196970238115840">
-            <i class="fa-brands fa-discord"></i>
-        </a>
-        <a data-tooltip="Jadarma" title="Steam: Jadarma" href="https://steamcommunity.com/id/Jadarma/">
-            <i class="fa-brands fa-steam"></i>
-        </a>
+    <div id="socials">
+        {{- range site.Menus.social }}
+            <a href="{{ .URL }}"
+               title="{{ .Name }}: {{ .Params.handle }}"
+               data-tooltip="{{ .Params.handle }}">
+                <i class="fa-brands {{ .Params.icon }}"></i>
+            </a>
+        {{- end }}
     </div>
-
 </footer>

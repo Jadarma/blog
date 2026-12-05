@@ -1,0 +1,141 @@
+// Well, ok, not really markdown-related, but defines custom styling for the articles.
+@use 'layout';
+@use 'color';
+@use 'fonts';
+
+#article-header {
+  h1 {
+    margin: 0;
+  }
+
+  p {
+    margin-block: 0.25em;
+  }
+
+  img {
+    max-height: 600px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: layout.$padding-small;
+  }
+}
+
+#article-footer {
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.25em;
+
+  a:not(:hover) {
+    color: color.$fg-base;
+  }
+}
+
+#article-content {
+  overflow-wrap: anywhere;
+  min-width: 0;
+
+  figure {
+    container-type: inline-size;
+    margin-inline: 0;
+    margin-block: layout.$padding;
+
+    > figcaption > p {
+      text-align: center;
+      text-align-last: center;
+    }
+
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 125cqw;
+    object-fit: contain;
+    border-radius: layout.$padding-small;
+  }
+
+  :is(h2,h3,h4,h5,h6) > a {
+    user-select: none;
+    margin-inline-start: 0.2em;
+    text-decoration: none;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 100ms linear;
+  }
+
+  :is(h2,h3,h4,h5,h6):hover > a {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  li {
+    text-align: justify;
+
+    & + li {
+      margin-block-start: 0.5em;
+    }
+  }
+
+  p {
+    line-height: 1.5em;
+    text-align: justify;
+    text-align-last: start;
+  }
+
+  strong {
+    font-size-adjust: 0.5;
+  }
+
+  table {
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    table-layout: auto;
+  }
+
+  th, td {
+    border: 1px solid color.$fg-base;
+    padding: 0.25em 0.25em;
+    overflow-wrap: break-word;
+  }
+
+  th {
+    background: color.$bg-highlight;
+  }
+
+  code:not(pre.chroma code) {
+    font-size: 1rem;
+    background: color.$bg-highlight;
+    color: color.$fg-highlight;
+    border-radius: layout.$padding-small;
+    padding: 0 0.33em;
+    font-size-adjust: 0.5;
+  }
+
+  div.footnotes {
+    font-size: max(14px, 0.8em);
+
+    ::marker {
+      font: fonts.$mono;
+      color: color.$fg-muted;
+    }
+  }
+
+  div.highlight {
+    font-size: max(16px, 0.6rem);
+    overflow-x: scroll;
+    line-height: 1.35em;
+  }
+}
+
+// Break out the thumbnail on small screens. Put here to win in specificity.
+@include layout.for-size("s") {
+  #article-content > #article-header > img {
+    border-radius: 0;
+    width: calc(100% + 2 * layout.$padding);
+    margin: calc(layout.$padding * -1) calc(layout.$padding * -1) layout.$padding-small;
+  }
+}

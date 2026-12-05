@@ -1,0 +1,56 @@
+@use 'layout';
+@use 'color';
+
+#filters {
+  display: flex;
+  flex-direction: column;
+  gap: layout.$padding;
+
+  @include layout.for-min-size("l") {
+    flex-direction: row;
+  }
+}
+
+#filters-categories {
+  flex: 0 0 auto;
+
+  @include layout.for-min-size("m") {
+    > ul {
+      columns: 2;
+    }
+  }
+}
+
+#filters-tags {
+  flex: 1;
+
+  > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+  }
+}
+
+#filters-pagination {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  gap: layout.$padding-small;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  > a[role="button"] {
+    border-radius: layout.$padding-small;
+    background: color.$bg-base;
+    padding: 0.4em;
+
+    &:hover:not([disabled]) {
+      background: color.$bg-select;
+    }
+
+    &[disabled] {
+      color: color.$fg-muted;
+    }
+  }
+}
