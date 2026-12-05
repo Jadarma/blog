@@ -1,0 +1,6 @@
+# Hugo doesn't allow using .gohtml in layouts, only template files.
+# See: https://github.com/gohugoio/hugo/issues/10449
+# IntelliJ workaround; not pretty, but works in IntelliJ combining the following plugins:
+# - https://plugins.jetbrains.com/plugin/10581-go-template/
+# - https://plugins.jetbrains.com/plugin/35076-advanced-file-types
+*.html linguist-language=go-template
