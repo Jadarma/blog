@@ -1,15 +1,11 @@
 ---
-title: "How I Lost The Silicon Lottery"
-description: "A tragicomedy about being an early adopter in the tech ecosystem. (Specifically: AMD 7950X + 7900XTX, ASUS X670E-HERO)"
+title: 'How I Lost The Silicon Lottery'
+description: >-
+    A tragicomedy about being an early adopter in the tech ecosystem.
+    (Specifically: AMD 7950X + 7900XTX, ASUS X670E-HERO)
 date: 2025-05-08
-thumbnail: pc0.webp
 category: 'technology'
 tags: [ 'rant' ]
----
-
-A tragicomedy about being an early adopter in the current tech ecosystem.
-<!--more-->
-
 ---
 
 ## Humble Beginnings

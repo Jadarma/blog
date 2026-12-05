@@ -1,7 +1,8 @@
 ---
-title: "Convenient Detekt Conventions"
-description: "A guide to maximizing convenience while setting up Detekt in your multi-module Kotlin projects using
-precompiled Gradle scripts."
+title: 'Convenient Detekt Conventions'
+description: >-
+    A guide to maximizing convenience while setting up Detekt in your multi-module Kotlin projects using precompiled
+    Gradle scripts.
 date: 2025-04-09
 category: 'programming'
 tags: [ 'kotlin', 'tutorial' ]

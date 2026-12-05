@@ -13,7 +13,7 @@ Then this is the guide for you!
 
 <!--more-->
 
-# Before we Start
+## Before we Start
 
 If you are new to NixOS, or dare I say Linux in general, your best bet is to dip your toes into a virtual machine first.
 It will teach you the ins and outs, and provide a cushion over your head as you bang it against the walls of this rabbit
@@ -35,13 +35,13 @@ guide to doing the thing.
 
 The internet is fraught with information, should you need to look it up!
 
-## So, what are we configuring exactly?
+### So, what are we configuring exactly?
 
 - A _"bare-bone essentials"_ NixOS install, as close to the system the install ISO would give you;
 - Full disk encryption using LVM on LUKS; _(so you can let your laptop get stolen without worries \s)_
 - Use flakes right out the gate to make it easy to version control your configuration.
 
-## Be Mindful of The Placeholders
+### Be Mindful of The Placeholders
 
 Because this guide contains commands and config references, ***some values are placeholders*** to make things easier.
 Here they are:
@@ -52,14 +52,14 @@ Here they are:
 - The names for the LUKS and LVM mapped devices is `cryptroot` and `lvmroot`, but you can leave these as-is, they just
   need _a_ name.
 
-## Let's Get Started
+### Let's Get Started
 
 Prepare a USB with the latest [NixOS ISO](https://nixos.org/download) for your architecture.
 The recommended graphical installer will do just fine, even if we'll be needing just a CLI.
 
 Boot into it, connect to the internet if you're on a laptop, and open a terminal.
 
-## Disk Formatting
+### Disk Formatting
 
 For sake of simplicity, I'm assuming you will have a single system drive to install NixOS on.
 If you have other drives you wish to use, you can handle those now as well, but if they are only for extra storage,
@@ -68,7 +68,7 @@ and will not hold any system partitions, then you can always configure them late
 I shouldn't need to remind you this is going to **wipe your data** so make your backups, and be careful not to run these
 commands on the wrong disk!
 
-### Drive Partitioning
+#### Drive Partitioning
 
 We will be using full-disk encryption, so we only need two partitions: one for booting, and the rest of the drive.
 We'll use `gdisk` for this.
@@ -87,7 +87,7 @@ Then do the following:
 
 Running `sudo lsblk` again should show the two partitions as `/dev/sdx1` and `/dev/sdx2`.
 
-### LUKS Encryption
+#### LUKS Encryption
 
 We can now enable full-disk encryption with LUKS via a master password.
 There are alternatives, such as dummy USB headers or YubiKeys but let's keep it simple here.
@@ -133,7 +133,7 @@ Check the mapped device exists:
 ls /dev/mapper/cryptroot
 ```
 
-### LVM Partitioning
+#### LVM Partitioning
 
 Create a physical volume, and a volume group within it.
 
@@ -154,7 +154,7 @@ sudo lvcreate -L128G      lvmroot -n root
 sudo lvcreate -l 100%FREE lvmroot -n home
 ```
 
-### Filesystem Formatting
+#### Filesystem Formatting
 
 All the partitions are in place, we can now format them with the appropriate filesystems and label them for easy
 reference in the configuration.
@@ -169,7 +169,7 @@ sudo mkfs.ext4 -L NIXOS_HOME      /dev/mapper/lvmroot-home
 sudo mkswap    -L NIXOS_SWAP      /dev/mapper/lvmroot-swap
 ```
 
-### Mounting the Partitions
+#### Mounting the Partitions
 
 Mount the partitions inside `/mnt`.
 
@@ -196,11 +196,11 @@ sdx                disk
     └─lvmroot-home lvm   /mnt/home
 ```
 
-## NixOS Bootstrapping
+### NixOS Bootstrapping
 
 We can now start setting up the fresh-install of NixOS.
 
-### Minimal Configuration
+#### Minimal Configuration
 
 Generate a NixOS config.
 
@@ -366,7 +366,7 @@ sudo cryptsetup close /dev/mapper/cryptroot
 reboot
 ```
 
-## What now?
+### What now?
 
 The first step before going on your ricing adventures is to turn this into a Git repo!
 This enables many conveniences, most notably that you can keep it in your user dir rather than the root 
@@ -404,7 +404,7 @@ A good place to start is integrating
 [NixOS Hardware](https://github.com/NixOS/nixos-hardware)
 into your flakes, but I don't want to get into details because this article would get too long!
 
-## Bonus: Future Re-Installs.
+### Bonus: Future Re-Installs.
 
 NixOS doesn't really need to be reinstalled, but let's say you just wanna do spring cleaning, or your drive failed and
 you replaced it with a new one, do you start over?

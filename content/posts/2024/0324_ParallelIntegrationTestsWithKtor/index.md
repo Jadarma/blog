@@ -1,6 +1,7 @@
 ---
 title: 'Parallel Integration Tests With Ktor'
-description: "An example of how to achieve highly concurrent integration tests with Ktor, Postgres, and Test Containers."
+description: >-
+    An example of how to achieve highly concurrent integration tests with Ktor, Postgres, and Test Containers.
 date: 2024-03-24
 category: 'programming'
 tags: [ 'kotlin', 'ktor', 'tutorial' ]
@@ -13,7 +14,7 @@ keeping them _🔥 blazingly fast 🚀_.
 
 <!--more-->
 
-### A Bit Of Backstory
+## A Bit Of Backstory
 
 Like many others, I started my backend journey with [Spring Boot](https://spring.io/projects/spring-boot).
 It's a cool project, it's enterprise-ready, loved and hated by countless devs.
@@ -40,14 +41,14 @@ particular test, and you guessed it, that's also done via annotations.
 I am sure there are ways around it, but they seem hacky to me and I don't want to go down that rabbit hole again.
 Feel free to _skill issue_ me on this one, I will graciously accept your rebuttal.
 
-### Project Description & Mission Statement
+## Project Description & Mission Statement
 
 The following is a contrived, but common scenario.
 I will describe the project, what our aim is, and how we can achieve it.
 It is not a one-size-fits-all solution, as you will soon be able to tell, but if your project resembles this one,
 I'm sure you will find it useful.
 
-#### The Tech Stack
+### The Tech Stack
 
 - [Ktor](https://ktor.io/) backend service, which will be deployed as a simple container.
 - [PostgreSQL](https://www.postgresql.org/) database, connecting via R2DBC.
@@ -56,7 +57,7 @@ I'm sure you will find it useful.
 - [Kotest](https://kotest.io/) for modern and Kotlin-first testing.
 - [MockK](https://mockk.io/) for test mocks.
 
-#### Goals
+### Goals
 
 - **No `src/main` hacks**:
   We should have no special cases in the main source-set to handle behavior for when we run tests.
@@ -68,7 +69,7 @@ I'm sure you will find it useful.
 - **Data Isolation**:
   We should be able to freely write to our database during tests without affecting other tests.
 
-### Methodology
+## Methodology
 
 For the sake of brevity, this won't be a hands-on tutorial, but rather a high-level overview of how I tackled the 
 task, and show only the relevant code, or examples of using it.
@@ -77,7 +78,7 @@ I will warn you, there is quite a bit of code to these custom utils, it's not so
 something bespoke you set up for your own projects, depending on your needs.
 That being said, _let me cook_ 👨‍🍳!
 
-#### The 'Hello World' Test
+### The 'Hello World' Test
 
 Ktor's [testing documentation](https://ktor.io/docs/testing.html) gives a very good overview on how to set up tests,
 and what you can do.
@@ -110,7 +111,7 @@ class HelloWorldTest : AnnotationSpec() {
 }
 ```
 
-#### Configuring DI
+### Configuring DI
 
 Let's configure Koin, so we can make use of dependency injection _(yes, yes, it's a service locator, shush)_.
 Nothing could be simpler:
@@ -230,7 +231,7 @@ class HelloWorldTest : AnnotationSpec() {
 We can now safely inject mocks in our tests to specific isolated instances.
 Great!
 
-#### Configuring the Database
+### Configuring the Database
 
 To provide connection details, the common practice is to supply them to the "container" via environment variables,
 and to read them from Ktor via the `ApplicationEnvironment` type you are supplied.
@@ -280,7 +281,7 @@ class DatabaseConfig {
 We can now use a Docker container to spin up a database for local development, but we cannot use it from tests yet.
 This is our next step.
 
-#### Test Containers
+### Test Containers
 
 What we need is a database test container that spins up for our tests, and cleans itself up afterward.
 But starting and stopping so many containers will still eat a few seconds per test.
@@ -403,7 +404,7 @@ A bit of a mouthful, but not a lot is going on here.
 Basically, our container self-manages the `postgres` database, and every time we request a database, it randomly
 creates a new database and a new user, giving us back the config we need to let Ktor know how to connect to it.
 
-#### Integrating The Integrations
+### Integrating The Integrations
 
 Now, in an effort to hide as much boilerplate away, let's create _even more_ helpers.
 
@@ -481,7 +482,7 @@ object ProjectConfig : AbstractProjectConfig() {
 }
 ```
 
-#### Putting It All Together
+### Putting It All Together
 
 With the hard part of configuring all the plumbing and neatly tucking it away in some `util` package of our test suite,
 we can now finally reap the rewards!
@@ -535,7 +536,7 @@ tests, as again, each call to this function represents a fully isolated context.
 Ktor's, Kotest's, Mockk's, and our DSL all combine neatly together to provide the maximum amount of control with a
 reasonable degree of expressiveness, making tests easier to write and maintain.
 
-### How about End-To-End? Why not!
+## How about End-To-End? Why not!
 
 The cool thing about Ktor is that it's also an HTTP client, and a multiplatform one at that.
 If you build your backend using Ktor, and need to access that very API from a webclient or mobile app, it would be a
@@ -706,7 +707,7 @@ We are testing the outcomes we expect from users interacting with our HTTP clien
 If you are unfortunate enough to deal with JIRA, this is how you'd be able to test user stories and protect against
 regressions: high-level, low-noise!
 
-### Conclusion
+## Conclusion
 
 This was a lot of code to go through, but hopefully the end result is worth it.
 For me personally, it improved my development workflow substantially.

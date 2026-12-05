@@ -1,8 +1,7 @@
 ---
-title: "The Selfish Reason To Press Blue"
-description: "Why pressing the Blue button makes sense even if you are a misanthropic cynic."
+title: 'The Selfish Reason To Press Blue'
+description: 'Why pressing the Blue button makes sense even if you are a misanthropic cynic.'
 date: 2026-05-01
-thumbnail: thumb.webp
 category: 'philosophy'
 ---
 
@@ -12,7 +11,7 @@ The best rationale should use both.
 
 <!--more-->
 
-# The Thought Experiment
+## The Thought Experiment
 
 The most referenced link for it seems to be [this tweet](https://x.com/waitbutwhy/status/2047710215265730755), but I am
 unsure if this is the original.
@@ -28,7 +27,7 @@ At any rate, here is my rewording of it, let's review:
 
 Since we have nothing better to do, let's overanalyze it now.
 
-# Red's Steelman: Calculated Logic
+## Red's Steelman: Calculated Logic
 
 Since the problem is hyperbole, it is easy to assume it is meant to be interpreted as a mathematical puzzle.
 If we look at it from a purely logical perspective, voting Red is the only sane choice.
@@ -43,7 +42,7 @@ _nobody dies_, because nobody voted Blue.
 
 In conclusion, voting Red is the only logical option, and _everyone_ should!
 
-# Blue's Steelman: Pacifism and Empathy
+## Blue's Steelman: Pacifism and Empathy
 
 The arguments from Blue come from a sense of morality, usually a flavor of one of the following:
 - If ***RED*** wins, people _might_ die, and I want to avoid bloodshed. Nobody needs to die!
@@ -55,7 +54,7 @@ The arguments from Blue come from a sense of morality, usually a flavor of one o
 This is a more risky approach that might not make sense if you are adamant on living your life through logic, but is
 nonetheless understandable and admirable if your goal is to live life in the most moral way.
 
-# Red's Rebuttal: Why You Gotta Be A Hero?
+## Red's Rebuttal: Why You Gotta Be A Hero?
 
 Red voters can argue that what Blue voters actually want is to virtue signal.
 There is no need for all this song and dance about empathy and doing the right thing by putting yourself at risk when
@@ -66,7 +65,7 @@ If as a Red voter, you care about the lives of others, you will have to decide w
 worth killing for.
 If you decide it isn't, and jump ship, there is still a chance Blue loses, and then you'll die too, for nothing!
 
-# Blue's Rebuttal: The Only Danger Is You
+## Blue's Rebuttal: The Only Danger Is You
 
 Both paths have the possible outcome that nobody dies.
 However, Red needs unanimous consensus, while Blue only needs a 50% majority.
@@ -76,7 +75,7 @@ possibility but realistically impossible _(Have you seen the stuff going on in w
 Voting Blue offers a safety net to account for disagreements, while voting Red condemns the other side for thinking
 differently.
 
-# The Pragmatic Approach
+## The Pragmatic Approach
 
 Red wins by pure logic, Blue wins by pure empathy, but I think the best solution is to 
 **make it logical to be empathic**.
@@ -132,7 +131,7 @@ Or, if your initial vote came from a place of cynicism, as in you doubted that B
 horrible place _(and you were right!)_, and all you cared for was ensuring you live, now you just made the world even
 more horrible by increasing the ratio of bad to good people overall, great job!
 
-# Conclusion
+## Conclusion
 
 Voting Red is logical, and you will come out unharmed, but after the election is finished, you will have learned more
 information about the _(remaining?)_ society you now get to keep participating in.

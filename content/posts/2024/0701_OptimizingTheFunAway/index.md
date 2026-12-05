@@ -1,10 +1,8 @@
 ---
 title: 'Optimizing the Fun Away'
-description: "Automating number generation in the maths factory game Beltmatic using templates and MAMs."
+description: 'Automating number generation in the maths factory game Beltmatic using templates and MAMs.'
 date: 2024-07-01
-thumbnail: mam_preview_small.webp
 category: 'gaming'
-tags: [ ]
 ---
 
 I recently got [Beltmatic](https://store.steampowered.com/app/2674590/Beltmatic/), a minimalist math-themed factory 
@@ -24,7 +22,7 @@ The goal is to create and deliver different numbers to the central cube.
 
 I knew the game is small scale, so it felt the perfect opportunity to relax on the way to 100% achievements.
 
-# Can I Optimize Yet?
+## Can I Optimize Yet?
 
 After I got the hand of the basics, I found myself following my natural instincts, optimizing the fun away [^1].
 One of the achievements was related to upgrades, so out of curiosity, I looked up what the speed of each upgradable 
@@ -46,7 +44,7 @@ As I unlocked new operators, I adjusted the designs for them as well.
 Armed with these, I copy-pasted my way through the early game, happily factoring the equations myself and building them
 quickly with these blueprint-like templates.
 
-# The Helper Tools
+## The Helper Tools
 
 Once the numbers started to reach the hundreds, it was less fun to factorize by hand, especially since you can also use
 additions or subtractions to give you wiggle room to reach the target number.
@@ -60,7 +58,7 @@ operations or input numbers you haven't unlocked yet.
 The results are deterministic.
 It seems to use _A*_ to find the solution, so it might even be the most optimal solution.
 
-# The Factory Template
+## The Factory Template
 
 After using the tool to help create the next few numbers for my upgrades, I noticed something that was definitely 
 not accidental.
@@ -117,7 +115,7 @@ The above example was for operations with an arity of four, you can easily extra
 number of inputs you wish.
 I didn't find anything that needed more than six inputs in my playthrough.
 
-# The MAM
+## The MAM
 
 So, we have a very easy way of quickly building machines using copy-paste technology at our fingertips.
 Now what?
@@ -147,7 +145,7 @@ above.
 The only constraint this imposes is that the digit belts are always saturated.
 Gaps in the zero stream would cause the priority to be ignored and other digits to squeeze through.
 
-## The Units
+### The Units
 
 The units module for our MAM is the easiest to make, it's just the digit selection.
 All we need is to feed in any number and subtract it from itself in order to create the zero, and bring in all the 
@@ -160,7 +158,7 @@ We end up with this:
 The extra space?
 That's just to make it look pretty, we will add more stuff in the other modules.
 
-## The Tens
+### The Tens
 
 For the tens module, we need to add a multiplication by ten.
 To do this, we bring in another two sets of the digit five, and create the ten with `5 + 5 = 10`.
@@ -169,7 +167,7 @@ Of course, this should be added to the result of the previous module.
 
 {{< figure src="mam_tens.webp" alt="MAM Tens Module" >}}
 
-## The Nths
+### The Nths
 
 And now we get into what I like to call _generic territory_, where we calculate the n-th digit.
 All we need to do is also provide an exponent for the ten, which was omitted in the previous step because it was 
@@ -177,7 +175,7 @@ redundant.
 
 {{< figure src="mam_nths.webp" alt="MAM Generic Module" >}}
 
-## Putting Them Together
+### Putting Them Together
 
 We can now see how these modules stack, we have a manifold-like structure, meant to be built one next to the other, with
 the bottom bus being used as an accumulator.

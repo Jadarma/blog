@@ -1,15 +1,13 @@
 ---
 title: 'Theme-Aware Edge-To-Edge In Compose'
 description: >-
-  How to enable edge-to-edge mode in a Compose Multiplatform project targeting Android and iOS, and how to make it
-  responsive to theme changes.
+    How to enable edge-to-edge mode in a Compose Multiplatform project targeting Android and iOS, and how to make it
+    responsive to theme changes.
 date: 2024-04-25
 category: 'programming'
 tags: [ 'tutorial', 'compose', 'kotlin' ]
 ---
 
-How to properly offer your Compose mobile apps more rendering freedom by enabling edge-to-edge mode, and then how to 
-deal with the gotchas.
 In this article we'll be looking at my attempt at a Material3 UI in Compose Multiplatform, the issues I faced, and the 
 workarounds I ended up using to overcome them.
 
@@ -19,7 +17,7 @@ workarounds I ended up using to overcome them.
 While the code in this article is focused around Compose multiplatform, the bulk of the workarounds and attention are
 towards the Android side.
 
-# Motivation
+## Motivation
 
 The sane defaults of an Android app give you a safe area to render yourself in, which is great, but doesn't look as good
 as it could.
@@ -34,13 +32,13 @@ It will look even nicer if you leverage some M3 designs like color fading of the
 
 Speaking of M3, another design goal for this application is to have in-app theme selection.
 
-# Basic Setup
+## Basic Setup
 
 I will try not to go too much into detail, but rather give you the short and sweet, and point you into the right 
 direction so that you can go more in depth at your own pace.
 I assume you have your basic project already set up.
 
-## Configuring iOS
+### Configuring iOS
 
 It's rather straightforward to enable edge-to-edge on the iOS side, you simply need to ignore the safe areas on your
 Compose view from SwiftUI, and let Compose manage insets itself, which we will learn shortly.
@@ -53,7 +51,7 @@ struct ContentView: View {
 }
 ```
 
-## Configuring Android
+### Configuring Android
 
 Android is a bit more complicated.
 
@@ -99,7 +97,7 @@ class MainActivity : ComponentActivity() {
 }
 ```
 
-## Configuring Compose
+### Configuring Compose
 
 That was all the platform-specific setup _(…for now! Hey, foreshadowing!)_.
 Now as you write your composable UI, you will notice you might render behind the system UI.
@@ -133,11 +131,11 @@ There are various methods that let you fine tune what you want to inset: `system
 `imePadding()`, and more.
 Discover them with intellisense!
 
-# Theming
+## Theming
 
 Now that we have the project configured, we can look at how to enable theming support for our app.
 
-## System-Responsive Theme
+### System-Responsive Theme
 
 The first step would be to simply make the app theme follow the system light / dark mode.
 You can find countless articles on the topic, but the gist of it is we create our theme wrapper as a composable close
@@ -183,7 +181,7 @@ bootstrapping code might look like.
 What we care about is the bit about the `MaterialTheme` local provider working, and seeing the proper background 
 color in our app.
 
-## In-App Theme Switcher
+### In-App Theme Switcher
 
 We also want to give the user the ability to select a different theme inside the app and override any system defaults.
 In this example we will be having four modes _(but you can easily expand it to have named custom colored themes)_:
@@ -296,14 +294,14 @@ fun AppTheme(
 
 Then you can also make some UI to update the preferred theme, left as an exercise to the reader 😉. 
 
-# Gotcha!
+## Gotcha!
 
 In a perfect world, bugs like these would not exist.
 But this is not a perfect world, this is a [MAD](https://developer.android.com/modern-android-development) world.
 
 Now, I _could_ just skip to the fix, but this is a perfect opportunity for learning!
 
-## Encountering First Gotcha
+### Encountering First Gotcha
 
 If you launch the app now, it will look good.
 Then you play around to see if your material theme is reactive, and you may be able to spot it:
@@ -319,7 +317,7 @@ So the system bar still thinks we are on a light theme, and continues to use dar
 If you launch the app with dark mode enabled, you will have the opposite problem: you won't see the white text once you
 switch to light mode.
 
-## Fixing First Gotcha
+### Fixing First Gotcha
 
 The fix for this is relatively simple.
 We need to react to configuration changes and update the bar accordingly.
@@ -358,7 +356,7 @@ We can now recompile and see it working:
 
 {{< video src="gotcha1_fix" autoplay="true" loop="true" controls="true" muted="true">}}
 
-## Encountering Second Gotcha
+### Encountering Second Gotcha
 
 You now run again but to your dismay you spot it, you didn't _quite_ fix it yet:
 
@@ -367,7 +365,7 @@ You now run again but to your dismay you spot it, you didn't _quite_ fix it yet:
 Since the system bar follows the system theme, and not the app theme, we still have the contrast issue when the system
 is in dark mode but the app uses the light theme and vice-versa.
 
-## Fixing Second Gotcha
+### Fixing Second Gotcha
 
 To fix this, we need to slightly tweak our workaround to also listen for theme preference changes.
 
@@ -417,7 +415,7 @@ And now, _finally_, we have a complete working solution.
 
 {{< video src="gotcha2_fix" autoplay="true" loop="true" controls="true" muted="true">}}
 
-## Encountering Gotcha 3
+### Encountering Gotcha 3
 
 Or so we thought.
 But then we try using the app without gesture navigation and we see this:
@@ -427,7 +425,7 @@ But then we try using the app without gesture navigation and we see this:
 When using button-style navigation, there seems to be a scrim applied seemingly out of nowhere.
 _Ugh…_
 
-## Fixing Gotcha 3
+### Fixing Gotcha 3
 
 This is caused by our use of `SystemBarStyle.auto` without RTFM, which states:
 
@@ -459,7 +457,7 @@ Beauty!
 
 {{< figure src="gotcha3_fix.webp" class="medium">}}
 
-## Imagining Gotcha 4
+### Imagining Gotcha 4
 
 We had some success, but now imagine that the UI we make doesn't have the usual top and bottom app bars, or that they
 auto-hide when scrolling through content.
@@ -467,7 +465,7 @@ auto-hide when scrolling through content.
 It might be the case that scrollable content, especially images, would still mess up the contrast with the system bar
 icons being a static color.
 
-## Avoiding Gotcha 4
+### Avoiding Gotcha 4
 
 I can't even begin to describe the voo-doo fix we might need to work around that in the current state of system bars
 in Android, which were simply not designed to be used this way, so we will 
@@ -478,7 +476,7 @@ Not ideal, but custom code could be written to mitigate it, such as a bar that d
 such as to provide our own skim, or even giving up on the transparent skims and swap them with uglier, translucent 
 ones.
 
-## Bonus Round: Compose All The Way
+### Bonus Round: Compose All The Way
 
 If the whole `MainActivity` boilerplate seems too old-school and hacky, there is a cleaner way to do it in Compose only.
 We can define the following helper _(again, the iOS variant should be a simple NOOP)_.
@@ -529,7 +527,7 @@ fun AppTheme(
 This works because a configuration change will force a recomposition, and we do react to changes in themes because we
 collect it as state, so we only need to call the side effect once, in a single place.
 
-## No Gotchas on iOS?
+### No Gotchas on iOS?
 
 I will preface this with the _HUGE_ disclaimer that I didn't build my app for iOS to test it myself because I do not 
 own a personal macOS device _(yet)_.
@@ -537,7 +535,7 @@ However, it appears that the problems of status bar contrast should not be a thi
 `UIStatusBarStyle`[^3] dynamically adjusts itself to ensure proper contrast with the contents below it _(check out an 
 example in this [SO post](https://stackoverflow.com/q/77558465))_.
 
-## Come On Google!
+### Come On Google!
 
 Come on Google, you can do it too!
 Actually, _wait just a second_!
@@ -554,7 +552,7 @@ sliding the notification area on top of it.
 The tech is there, but as far as I am aware there is no way of enabling this behavior on the status bar as well.
 Please Google, can I haz dynamically contrasting status bars? 🥺👉👈
 
-# Conclusion
+## Conclusion
 
 This was a high-level overview on how I implemented an edge-to-edge render mode in a Compose Multiplatform application
 with custom material theme preferences.

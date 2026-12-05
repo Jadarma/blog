@@ -1,18 +1,13 @@
 ---
-title: "Clankers Made Me Build a Second Brain"
-description: "AI was the last straw that convinced me I need a PKM system."
+title: 'Clankers Made Me Build a Second Brain'
+description: 'AI was the last straw that convinced me I need a PKM system.'
 date: 2026-09-24
-thumbnail: thumb.webp
 category: 'technology'
 series: 'obsidian'
 tags: [ 'ai', 'rant' ]
 ---
 
-AI was the last straw that convinced me I need a PKM system.
-
-<!--more-->
-
-# Prompt-In, Slop-Out
+## Prompt-In, Slop-Out
 
 I'm a developer, I know a little about a lot, and I tinker with lots of niche things for fun.
 Personally, I'm the stereotypical AI skeptic, hate how the technology works, and I refuse to vibe code.
@@ -46,7 +41,7 @@ I have nonetheless succumbed to the mundane temptation of asking a clanker to
 _"tell me what I need to know, make no mistakes"_...
 Shame on me! 🔔
 
-# Don't Delegate Understanding
+## Don't Delegate Understanding
 
 The title of this section is a reference to Steph Ango's post with the same name [^1].
 It more poetically describes the dangers of these _"convenience tools"_ infesting and exploiting you to the benefit of
@@ -63,7 +58,7 @@ their personal notes collection.
 
 It's also a perfect segue into a solution for my predicament...
 
-# Just Write Notes Instead
+## Just Write Notes Instead
 
 The problems I was trying to solve weren't new.
 I wasn't asking the AI to give me information I never heard of before.
@@ -88,7 +83,7 @@ Not to mention that you can take notes about things you can't just look up: your
 
 If there is a system that is able to contain such wealth of knowledge while keeping it useful, it's Obsidian.
 
-# Hey Jarvis, Tell Me What I Think Today
+## Hey Jarvis, Tell Me What I Think Today
 
 The first time I heard of Obsidian was probably around the early pandemic.
 It looked like a shiny new toy and I wanted to see how the best people use it, but never took it upon myself to
@@ -123,7 +118,7 @@ These people think that by faking the motions of putting notes in a folder they 
 of a cargo cult[^3].
 The _real_ reason why taking notes helps people is that taking notes requires writing, and writing is thinking[^4].
 
-# But Why The Interest In The Second Brain Then?
+## But Why The Interest In The Second Brain Then?
 
 I did spend awhile mocking the concept, but just because we were looking at the extreme side of things.
 I do want to clarify that none of this has any bearing on my opinion of Obsidian, which you shouldn't think of as
@@ -166,7 +161,7 @@ that a few more years down this hellish line, very realistic slop will waste _a 
 Even worse, it might drown out genuine creators to the point that they _(or we)_ might abandon platforms altogether.
 Not a wild concept, it's happening already[^5].
 
-# Conclusion
+## Conclusion
 
 I think it's as good a time as any to start making a personal vault and save the useful information you need in your
 day-to-day and once-in-a-blue-moon alike, local and offline, forever.

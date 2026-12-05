@@ -1,18 +1,15 @@
 ---
-title: "The Dark Side of the Moon: Album Interpretation"
+title: 'The Dark Side of the Moon: Album Interpretation'
 description: "My interpretation of Pink Floyd's 'The Dark Side of the Moon' album."
 date: 2026-10-02
-thumbnail: thumb.webp
 category: 'philosophy'
 tags: [ 'music' ]
 ---
 
-Pink Floyd's _'The Dark Side of the Moon'_ is one of the greatest albums _(and my favorite)_ of all time.
+It is one of the greatest albums _(and my favorite)_ of all time.
 Cliché choice aside, I wanted to put in writing what it means to me.
 
 <!--more-->
-
----
 
 Today I turn thirty (🎂).
 To celebrate, I will walk you through an album that I always come back to give a listen year after year.
@@ -32,7 +29,7 @@ will point out some motifs when they are relevant to the plot.
 
 Without further ado... 
 
-# Speak to Me
+## Speak to Me
 
 The beginning of the album is a silent song that slowly fades into life.
 A faint heartbeat represents you in the womb.
@@ -46,7 +43,7 @@ If it's not the first time you listen, and you know the relation these soundbite
 predicting what is destined for you later;
 or as a sort of reincarnation, having flashes of your previous life _(album listen)_ before you begin anew.
 
-# Breathe (In the Air)
+## Breathe (In the Air)
 
 Your mother screams as you are given birth and everything turns to calm.
 
@@ -118,7 +115,7 @@ You are traveling quickly, but the destination is death and comes early either w
 Even if you are not killed by your own recklessness, spending most of your life balancing on the wave means you aren't
 left with enough **time** to actually live it, and death may seem too soon.
 
-# On the Run
+## On the Run
 
 You are no longer coddled by a parental figure, you are now in the middle of early life, navigating through it on your
 own.
@@ -131,7 +128,7 @@ Machinery takes you through the air, you hear maddening laughter, as if somethin
 and silence.
 Even so, your feet don't stop running, like the rabbit that needs to keep on going.
 
-# Time
+## Time
 
 The stress you experienced feels like a nightmare quietly subsiding, abruptly interrupted by an orchestra of bells and
 alarm clocks.
@@ -266,7 +263,7 @@ An answer that is lost on the ears of the disillusioned.
 Ironically though, this song is a **softly spoken magic spell** to you, the listener, who are currently meditating,
 searching for meaning through its expression.
 
-# The Great Gig in the Sky
+## The Great Gig in the Sky
 
 Following the philosophical realizations, you are still left without complete answers.
 This song puts in emotions what the previous failed to put in words.
@@ -278,7 +275,7 @@ With the passage of **time**, the ending of life comes naturally, and you will w
 The musical screaming follows the stages of grief, starting out as a potent denial and anger towards absurdity,
 but ending in faint, tired, resigned acceptance, similar to when you stopped racing the sun.
 
-# Money
+## Money
 
 > _Money! Get away...\
 > You get a good job with more pay, and you're okay._
@@ -361,7 +358,7 @@ Restating that sharing is not an option, it makes it clear to anyone who would a
 condition through honest work to stop being hopeful.
 That kind of wealth may only be achieved through corruption.
 
-# Us and Them
+## Us and Them
 
 The mania of luxury fades, the party subsides in the distance, and you are driven to a sad tune.
 This transition hints you're about to see the ugly truth behind the flashy curtain, the true cost of greed and source
@@ -470,7 +467,7 @@ the ones who fell defending their invaded homes.
 Either way, the message is clear:
 there is too much divide between people, and not enough willingness to overcome it.
 
-# Any Colour You Like
+## Any Colour You Like
 
 The last instrumental section, and the most psychedelic of the bunch.
 This interlude is about perspective, choice _(or illusion thereof)_, and addresses the album art.
@@ -483,7 +480,7 @@ It's up to you how you perceive art.
 It's also beautifully paired with the music, which has lots of layers fading, overlapping, taking over one another.
 As if by synesthesia, you also pick any _sound_ you like to focus on.
 
-# Brain Damage
+## Brain Damage
 
 > _The lunatic is on the grass,\
 > The lunatic is on the grass.\
@@ -560,7 +557,7 @@ You feel disenfranchised, no longer identifying with the group you once belonged
 And that's okay, I feel that too.
 Again, you are not alone, I'll see you on the dark side of the moon.
 
-# Eclipse
+## Eclipse
 
 > _All that you touch\
 > And all that you see,\
@@ -611,7 +608,7 @@ Silence sets in, and the album ends like it began, just as symmetrical as life, 
 It stops...
 You died.
 
-# Conclusion
+## Conclusion
 
 To me, this is a perfect album, and sums up the ideal aspects of my tastes in music.
 It manages to evoke emotion and deliver a powerful message to ponder on while enjoying an amazing auditory experience.

@@ -1,8 +1,7 @@
 ---
-title: "Disaster Recovery Backups With Rsync"
-description: "How I use rsync to keep a failsafe backup of my NAS for peace of mind."
+title: 'Disaster Recovery Backups With Rsync'
+description: 'How I use rsync to keep a failsafe backup of my NAS for peace of mind.'
 date: 2026-09-03
-thumbnail: thumb.webp
 series: 'homelab'
 category: 'technology'
 tags: [ 'linux', 'tutorial' ]
@@ -13,7 +12,7 @@ conventional failsafe backup as well!
 
 <!--more-->
 
-# Scenario Recap & Rationale
+## Scenario Recap & Rationale
 
 In [a previous article]({{< ref "posts/2025/0829_ProjectMiniNAS" >}}), I went over setting up a TrueNAS box and also
 touched on the basics of maintaining ZFS backups on external hard drives. 
@@ -37,7 +36,7 @@ With this we will actually have a **3-2-2** scheme: three copies, on two filesys
 
 And what better standard tools to use than plain ol' `rsync` and `LUKS`?
 
-# My Example Use Case
+## My Example Use Case
 
 Before we get to the good part, I need to lay out more context...
 
@@ -62,7 +61,7 @@ not labeled.
 You can think of it as the _"throw it in the backpack and flee the country"_ contingency, or whatever other excuse you
 can come up with to convince yourself to buy yet another large external HDD.
 
-# The Plan
+## The Plan
 
 Just like for the ZFS backups we plug an external HDD into the NAS and rawdog the backup via a couple of console
 commands.
@@ -98,7 +97,7 @@ An honorable mention: since now the images and docs are no longer part of the `v
 accessing them from the service UIs, we could also mount those directories as _read-only_ shares.
 That way, we can keep them accessible from the main PCs in case we need bulk programmatic access -- neat!
 
-# Preparing The Drive
+## Preparing The Drive
 
 We use this one command to format and prepare a full-disk encryption on our external drive _(here, `/dev/sdx`)_ using
 LUKS.
@@ -147,7 +146,7 @@ with the drive.
 If you add a keyfile to the LUKS header, you can even automate this in `crypttab`.
 But I'm fine with entering the password manually, helps keep it in my head.
 
-# Script Automation
+## Script Automation
 
 The backup drive will consist of a `.backup` directory with a script and a short `README` flash card in case I forget.
 I also manually created the top-level directories for each dataset path I want synced, which will be the targets
@@ -253,7 +252,7 @@ echo "$SNAPSHOT" > "$BACKUP_TARGET/.backup/snapshot.txt"
 echo 'Backup complete!'
 ```
 
-## Explaining Rsync Flags
+### Explaining Rsync Flags
 
 If you are curious, here are the description of the `rsync` flags I used and why:
 
@@ -277,7 +276,7 @@ For the actual run:
 - `--info=progress2`: Show progress updates for transfer speeds and ETA.
 - `-h`: Keep the human-friendly number formats, but don't print any info about the files, we already inspected them.
 
-# Surprise!
+## Surprise!
 
 The keen-eyed among you will have noticed that the source paths for `rsync` are not local paths, but use SSH, despite
 my previous plan stating we would run this from the NAS console.
@@ -304,7 +303,7 @@ I simply added my Yubikey's SSH public key to TrueNAS's `root` user in order to 
 If you don't use SSH for managing TrueNAS, you can manually enable the SSH service from the UI temporarily while
 performing maintenance.
 
-# Self-Critique and Improvements
+## Self-Critique and Improvements
 
 My method does lose _some_ data, like taxonomy and metadata from some of our self-hosted services, we should
 hopefully never be in the scenario where we need to restore from _this_ backup.
@@ -318,7 +317,7 @@ individual datasets of services, but ignoring caches, thumbnails, and other unes
 This will make the script a bit more complicated, but it's not too big a deal if you really care to make it a true
 backup, instead of simply a disaster scenario one like me.
 
-# Conclusion
+## Conclusion
  
 We end up with a fast, semi-automated, zero-downtime, encrypted, and incremental backup of our most critical data, that
 can be easily mounted on any Linux machine when in a pinch.

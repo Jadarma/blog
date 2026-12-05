@@ -1,18 +1,13 @@
 ---
-title: "Instant Nanabread"
-description: "Quick and easy banana bread recipe you can mix in a single bowl and cook in an instant pot."
+title: 'Instant Nanabread'
+description: 'Quick and easy banana bread recipe you can mix in a single bowl and cook in an instant pot.'
 date: 2026-06-18
-thumbnail: thumb.webp
 series: 'cookbook'
 category: 'cooking'
 tags: [ 'tutorial' ]
 ---
 
-Quick and easy banana bread recipe you can mix in a single bowl and cook in an instant pot.
-
-<!--more-->
-
-# Straight To The Point
+## Straight To The Point
 
 **🍌 Wet Mix**
 - Ripe bananas _(x4-6)_
@@ -33,9 +28,9 @@ Quick and easy banana bread recipe you can mix in a single bowl and cook in an i
 - Honey
 - Seeds, nuts, chocolate, etc.
 
-# The Image Guide
+## The Image Guide
 
-## Mise en place
+### Mise en place
 
 This is the list of ingredients
 _(keen observers will note I didn't end up using the butter)_.

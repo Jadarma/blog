@@ -1,19 +1,14 @@
 ---
-title: "Academic Slop Just Reached a New Low"
-description: "In an effort to justify more use-cases for their chatbot, OpenAI introduces Prism: an online LaTeX editor tailored for professional researchers. There's only one problem: everything."
+title: 'Academic Slop Just Reached a New Low'
+description: >-
+    In an effort to justify more use-cases for their chatbot, OpenAI introduces Prism: an online LaTeX editor tailored
+    for professional researchers. There's only one problem: everything.
 date: 2026-01-28
-thumbnail: thumb.webp
 category: 'technology'
 tags: [ 'ai', 'rant' ]
 ---
 
-In an effort to justify more use-cases for their chatbot, OpenAI introduces Prism: an online LaTeX editor tailored for
-professional researchers.
-There's only one problem: everything.
-
-<!--more-->
-
-# Original Announcement
+## Original Announcement
 
 You can check out the original announcement on the [Prism](https://openai.com/prism/)[^1] page of the official OpenAI
 website.
@@ -25,9 +20,9 @@ merely a biased AI hater ranting about their preconceived notions after having r
 I will — rather ironically, but hopefully humorously — prompt the readers to _"do their own research"_ before accepting
 my opinions as fact.
 
-## Featured Use-Cases
+### Featured Use-Cases
 
-### Cloud Based Collaboration Tool
+#### Cloud Based Collaboration Tool
 
 While I personally believe that cloud-based solutions suck and that serious collaborators should instead use some form
 of internal Git repos, and that basically all IDEs already offer decent integration with LaTeX already, I do recognise
@@ -47,14 +42,14 @@ standard, so I won't digress further.
 
 Even if some LaTeX web editors already exist, they don't have the ✨AI✨ features this one has, so let's check that out! 
 
-### AI That Understands Your Paper
+#### AI That Understands Your Paper
 
 It supposedly is able to proofread and reformat your paper in order to keep your writing clean and consistent.
 Great!
 Except LLMs don't think, and therefore cannot grasp the concept of clarity, or indeed the very complicated stuff actual
 research involves, and I'm curious to see what kind of insights and critical thinking it will provide _(foreshadowing)_.
 
-### Citation Finder
+#### Citation Finder
 
 Another interesting feature it has is helping you manage citations.
 This, though, seems like an anti-feature, and let me explain:
@@ -68,7 +63,7 @@ _"Hey GPT, pad out my bibliography with citations to where common terms were fir
  don't actually check if citing is relevant."_
 .
 
-### Unlimited Power!
+#### Unlimited Power!
 
 A small anecdote I find funny:
 At the end of the page, where it gives you a list of features, it mentions that it has:
@@ -83,7 +78,7 @@ At the end of the page, where it gives you a list of features, it mentions that 
   'Cause I don't believe they claim their LaTeX compiles at unlimited speed.
   Anyway, funny, let's move on.
 
-## But It's Cool They Implemented Something New Right?
+### But It's Cool They Implemented Something New Right?
 
 They didn't.
 As Big-Tech usually does, they get new products by buying out smaller companies.
@@ -93,14 +88,14 @@ The only reason I know this is that I noticed pings for API limit checks in the 
 domain.
 Dear, oh dear…
 
-# Trying the Demo
+## Trying the Demo
 
 You can try Prism online for free, without even needing an account.
 Thank you `@sama`, very cool!
 I'll ~~abuse it~~ play around a bit, and I apologise in advance to the poor family I'm depriving of water today for the
 sake of our collective entertainment.
 
-## Make Stuff Up, Please!
+### Make Stuff Up, Please!
 
 As the starting example for today, we will use the classic P vs. NP problem, a famously well-known and yet unsolved
 matter in the computer science sphere, and one that surely is a hot topic for up-and-coming Turing Award nominees.
@@ -134,7 +129,7 @@ In subsequent prompts, when I asked it to give me random math formulas on the to
 proof is there, and insisted on first generating more speculative phrasing, but it was quite happy to then reword it as
 fact when prompted.
 
-## Slop In, Slop Out
+### Slop In, Slop Out
 
 Although, I hate it when it tries to tell me I'm wrong because of previous data.
 Time to level the playing field and give it something less established to be unknown or controversial.
@@ -168,7 +163,7 @@ This is a clear example of a hallucination, delivered with enthusiastic confiden
 And yes, it is caused by me giving junk data, but this is the easy case where we know for sure.
 Are you sure you'll be able to spot _all_ the mishaps in the wild?
 
-## You're Absolutely Right
+### You're Absolutely Right
 
 Among the things that will never change is the sycophancy of ChatGPT.
 After giving it gibberish, and making it spew out nonsense including words that don't exist in any dictionary, I asked
@@ -182,7 +177,7 @@ On a more serious note here, this is a word of warning for scholars who are actu
 It's not really valuable feedback, just more of the same of what you want to hear, sprinkled with some vagueness and
 generic advice to ensure ethical standards at least well enough to cover its tracks and have plausible deniability.
 
-## Tricks With Tikz
+### Tricks With Tikz
 
 The document initially generated when you start a project _"from scratch"_ shows that it can generate Tikz figures from
 napkin sketches — Wow!
@@ -223,7 +218,7 @@ who explained these arcane magics to us mortals and undoubtedly were scraped for
 Also, you better hope the prompt gives you something useful in one shot, otherwise you will waste a lot of time
 going back and forth arguing with a thick brick wall, but such is the case with all vibe coding.
 
-## The Heck is Chirp?
+### The Heck is Chirp?
 
 {{< figure src="demo5.webp" alt="Quota Reached" >}}
 
@@ -247,12 +242,12 @@ context menu:
 So yeah, there is no daily limit, enjoy your slop!
 This should give you an idea about the level of quality control that went into building this.
 
-# Alarmist Conspiracies
+## Alarmist Conspiracies
 
 Now that we had our fun with the demo, it's time for my favorite section:
 Why, in my opinion, this is the worst thing, maybe ever!
 
-## Worsening the Status Quo
+### Worsening the Status Quo
 
 Some researchers already started producing AI slop way before this.
 Here's an example from Reddit[^3], but there are many more to be found:
@@ -265,7 +260,7 @@ Here's an example from Reddit[^3], but there are many more to be found:
 If stuff like this was already overlooked then, across the entire stack: from authors to draft reviewers, to the
 publishers, what could we expect now that they want to integrate AI right into the core of editing papers?
 
-## Peer Pressure for Peer Reviewers
+### Peer Pressure for Peer Reviewers
 
 Increased volume of slop will lead to a less effective review process.
 We already saw open-source programming projects get flooded with mountains of AI nonsense, to the point where the `curl`
@@ -283,7 +278,7 @@ But at the same time, the people doing it are limited and their time is precious
 It's reasonable to conclude that if AI slop keeps sneaking into academia, it will result in a war of attrition.
 Actual research will get delayed reviews, and reviewers will get burned out shoveling slop. 
 
-## The Cheating Allegations 
+### The Cheating Allegations 
 
 Perhaps an even more fitting target audience for this kind of service are the students themselves, who feel like
 _"it's just a formality anyway"_ and use AI to cheat their way into getting a diploma for the sake of having it.
@@ -299,7 +294,7 @@ It's a sad reality that people want to do such things, and an even sadder realit
 to do it for a profit.
 Well, now ChatGPT, a household brand, will do it for _free_!
 
-## Pseudo-Science, Confirmation Bias, and Eroding Public Trust
+### Pseudo-Science, Confirmation Bias, and Eroding Public Trust
 
 Let's image for a moment that the tool actually works, and you can get a quality-looking paper on about any subject you
 like with minimal effort and sufficient prompt engineering.
@@ -317,7 +312,7 @@ With the public seeing people argue with themselves, and indeed, that they canno
 allow this slop to slip through the quality gate, public trust will erode, and I don't need to tell you that a
 population losing trust in science is **BAD NEWS** for us all. 
 
-## OpenAI's Ulterior Motives (Allegedly)
+### OpenAI's Ulterior Motives (Allegedly)
 
 So, this is not a new tool, it's not even an original concept.
 Even so, OpenAI, who is bleeding money[^5], decided to invest… why?
@@ -337,7 +332,7 @@ or an external hacker, gain access to private research data of unsuspecting comp
 Seems like a privacy and security nightmare for anyone doing actual, sensitive research, and too big a liability for
 what it offers — a glorified VSCode view and a (smart-ish) TeX formatter.
 
-# Conclusion
+## Conclusion
 
 Unfortunately, the AI slop problem has already been deeply rooted and a cause for concern even before this announcement.
 I doubt Prism itself will change or worsen it, but it sure as hell won't help mitigate it.

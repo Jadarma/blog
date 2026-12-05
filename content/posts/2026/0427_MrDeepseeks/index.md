@@ -1,14 +1,13 @@
 ---
-title: "Rick and Morty Tried to Warn Us About Agentic AI"
-description: "To be fair, you have to have a very high IQ to understand Rick and Morty. The humor is extremely subtle, and without a solid grasp of machine learning most of the jokes will go over a typical viewer's head."
+title: 'Rick and Morty Tried to Warn Us About Agentic AI'
+description: 'To be fair, you have to have a very high IQ to understand Rick and Morty.'
 date: 2026-04-27
-thumbnail: thumb.webp
 category: 'technology'
 tags: [ 'ai', 'humor' ]
 ---
 
-To be fair, you have to have a _very_ high IQ to understand Rick and Morty. The humor is extremely subtle, and without a
-solid grasp of machine learning most of the jokes will go over a typical viewer's head.
+The humor is extremely subtle, and without a solid grasp of machine learning most of the jokes will go over a
+typical viewer's head.
 
 <!--more-->
 

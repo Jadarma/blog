@@ -1,18 +1,14 @@
 ---
 title: "The 'At Home' Burger"
-description: "The go-to recipe for when a group of friends meets at someone's house and want a delicious, classic burger."
+description: >-
+    The go-to recipe for when a group of friends meets at someone's house and want a delicious, classic burger.
 date: 2025-05-02
-thumbnail: burger7.webp
 series: 'cookbook'
 category: 'cooking'
 tags: [ 'tutorial' ]
 ---
 
-The go-to recipe for when a group of friends meets at someone's house and want a delicious, classic burger.
-
-<!--more-->
-
-# Straight To The Point
+## Straight To The Point
 
 **🩸 Sauce**
 - Mayo _(2 part)_
@@ -53,9 +49,9 @@ The go-to recipe for when a group of friends meets at someone's house and want a
 - Jalapeño _(4 slices)_
 - Top bun _(sauced)_
 
-# The Image Guide
+## The Image Guide
 
-## Mise en place
+### Mise en place
 
 Start the prep work.
 For the sauce, you may do any quantity you like, just keep the proportions.
@@ -80,7 +76,7 @@ high-quality pre-made ones.
 
 {{< figure src="burger1.webp" alt="Prepared ingredients." >}}
 
-## Grilling
+### Grilling
 
 Due to the technique used to season the meat, this is best executed on a flat-top grill.
 Lay the patty down, and cover it evenly with spices using a teaspoon.
@@ -97,7 +93,7 @@ This is a good time to start building the burger.
 
 {{< figure src="burger3.webp" alt="Cheese on top of patty, covered by a lid." >}}
 
-## Assembly
+### Assembly
 
 Apply a layer of sauce on the bottom bun, and cover with pickle slices.
 

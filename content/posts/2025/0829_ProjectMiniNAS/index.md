@@ -1,16 +1,11 @@
 ---
-title: "Project MiniNAS"
-description: "A pragmatic guide for simplifying personal storage with TrueNAS and the Beelink ME Mini"
+title: 'Project MiniNAS'
+description: 'A pragmatic guide for simplifying personal storage with TrueNAS and the Beelink ME Mini'
 date: 2025-08-29
-thumbnail: mininas0.webp
 series: 'homelab'
 category: 'technology'
 tags: [ 'hardware', 'tutorial' ]
 ---
-
-A pragmatic guide for simplifying personal storage with TrueNAS and the Beelink ME Mini.
-
-<!--more-->
 
 ## Personal Motivation
 

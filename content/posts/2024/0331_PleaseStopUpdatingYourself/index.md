@@ -1,18 +1,19 @@
 ---
 title: 'Please Stop Updating Yourself'
-description: "A rant about self-updating software, why this never should have existed, and why it's probably 
-Microsoft's fault."
+description: >-
+    A rant about self-updating software, why this never should have existed, and why it's probably 
+    Microsoft's fault.
 date: 2024-03-31
 category: 'technology'
 tags: [ 'rant', 'software' ]
 ---
 
 Self-updating software is sometimes viewed as a feature, but to me, it's just annoying.
-A rant about this practice and a plea to stop this trend.
+This is my plea to stop this trend.
 
 <!--more-->
 
-### Why Self-Updating Software Sucks
+## Why Self-Updating Software Sucks
 
 When it comes to operating systems, I am a jack of all trades.
 I use Linux on my main machine, a MacBook for work, and a Windows VM for gaming.
@@ -45,7 +46,7 @@ These make most sense from the perspective of a Linux/macOS user.
    off
    the internet _(looking at you again, Discord)_.
 
-### The Exceptions
+## The Exceptions
 
 Let's not deal in absolutes.
 There are situations where I do see the case for self-updating software being sensible!
@@ -76,7 +77,7 @@ whatever other software it manages, simple-as!
 Self-evidently, package managers are exempt from that, they earn the right of updating themselves
 _(`pacman`, `brew`, etc.)_.
 
-### Who's To Blame
+## Who's To Blame
 
 It would be a low-hanging fruit to go after the developers of the _(mostly JavaScript + Electron wrappers)_ software.
 After all, dependency management is still an open question for the JavaScript ecosystem, only being surpassed in
@@ -97,7 +98,7 @@ In time, the UX slightly improved with community efforts like [Ninite](https://n
 Okay, to be fair, there is [winget](https://github.com/microsoft/winget-cli) now, but it's too little too late.
 The user-base was not _taught_ to use something like this.
 
-### What Can Be Done?
+## What Can Be Done?
 
 First off, I want to make it clear that I am not delusional enough to expect the self-updating feature to disappear.
 Many users need it, it suits their workflow, who am I to take things away from them.

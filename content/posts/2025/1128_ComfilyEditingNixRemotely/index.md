@@ -1,8 +1,7 @@
 ---
-title: "Comfily Editing NixOS Remotely"
-description: "How to set up a comfy DIY remote IDE between your NixOS hosts."
+title: 'Comfily Editing NixOS Remotely'
+description: 'How to set up a comfy DIY remote IDE between your NixOS hosts.'
 date: 2025-11-28
-thumbnail: thumb.webp
 series: 'homelab'
 category: 'technology'
 tags: [ 'nix', 'tutorial' ]

@@ -1,7 +1,8 @@
 ---
 title: 'Be Cool About Type Safety'
-description: "Avoid common mistakes and gotchas in programming by leveraging the power of the type system, and use 
-the same features to simplify domain modelling and make coding a pleasure."
+description: >-
+    Avoid common mistakes and gotchas in programming by leveraging the power of the type system, and use the same
+    features to simplify domain modelling and make coding a pleasure.
 date: 2024-03-20
 category: 'programming'
 tags: [ 'kotlin', 'javascript' ]
@@ -14,7 +15,7 @@ While Kotlin and JS are used as examples here, these points can be extrapolated 
 
 <!--more-->
 
-### You Don't Program Alone!
+## You Don't Program Alone!
 
 You probably have heard the concept of the
 "[Four Eyes Principle](https://www.openriskmanual.org/wiki/Four_Eyes_Principle)" which the "Agile" people love to
@@ -47,11 +48,11 @@ Our goal is to delegate as much of the menial work to the computers _(no, not AI
 thing they're building: the domain layer.
 Next we will look at how having a good type system helps achieve just that.
 
-### Enforced Types Could've Prevented That
+## Enforced Types Could've Prevented That
 
 First off, let's examine some common mistakes we can make that almost never happen when using a strongly typed language.
 
-#### You Didn't Parse The Right Type
+## You Didn't Parse The Right Type
 
 What goes wrong in this code snippet?
 
@@ -71,7 +72,7 @@ We forgot to wrap that in a `Number.parseInt` call.
 
 Enforced types would've prevented that.
 
-#### You Returned The Wrong Type
+### You Returned The Wrong Type
 
 What about this one?
 
@@ -88,7 +89,7 @@ The caller of this function probably expects a string back, but I _promise_ you 
 
 Enforced types would've prevented that.
 
-#### You Didn't Refactor Everything
+### You Didn't Refactor Everything
 
 Does this code look good to you?
 
@@ -107,7 +108,7 @@ Dang regressions!
 
 Enforced types would've prevented that.
 
-#### You Trusted NPM
+### You Trusted NPM
 
 If your `package.json` looks like this:
 
@@ -142,7 +143,7 @@ in the sneakiest of edge-cases!
 
 Enforced types would've prevented that.
 
-### Every Language Has Types
+## Every Language Has Types
 
 There is no such thing as a typeless language.
 They are required for computers to make any sense of it.
@@ -166,7 +167,7 @@ We have a constructor, we know it's name, how many arguments, and so on.
 JavaScript does have types - they are needed for the interpreter - it's just that they're not very useful for humans
 too.
 
-### The Land of Compromises
+## The Land of Compromises
 
 > I get your points, but these are all minor errors you quickly learn to avoid.
 > Given that a good programmer wouldn't suffer from these, do types offer any other bonuses?
@@ -178,7 +179,7 @@ I don't like dealing in absolutes, and I understand the hesitation in jumping sh
 Well, I think it's still worth it, but for the undecided friends, let me show you how you can compromise now and make
 up your mind later.
 
-#### Pseudo-Typing With JSDoc
+### Pseudo-Typing With JSDoc
 
 The need for types is closely coupled with the need for good documentation.
 And the tooling around JS lets your IDE try to help.
@@ -218,7 +219,7 @@ I can ignore everything and still pass whatever value I want as a parameter.
 
 It's better than _nothing_, but I still cannot label it as _something_.
 
-#### C'mon! Mention TypeScript Already!
+### C'mon! Mention TypeScript Already!
 
 Yes, it's best if we get that elephant out of the room.
 My thoughts on TypeScript are a mixed bag:
@@ -245,9 +246,9 @@ have with JavaScript rather than solving them, all the while introducing other p
 I've come to appreciate all the things I realised I took for granted in compiled, strongly-typed languages when I
 constantly shot myself in the foot in JS-land.
 
-### Types Are Useful
+## Types Are Useful
 
-#### Documentation And Navigation
+### Documentation And Navigation
 
 I won't dwell on this topic too much, since alternative ways of achieving the same is possible and already implemented
 for dynamic languages as well, but types have a much greater affinity with documentation.
@@ -258,7 +259,7 @@ It's also much easier for IDEs to find the declaration site and take you there i
 intellisense suggestions, along with the inline documentation popups on hover make it enjoyable for me to work with
 code, even libraries I never interacted before, without alt-tabbing to check the docs where it isn't necessary.
 
-#### Null Safety
+### Null Safety
 
 You cannot ask about the benefits of a language like Kotlin without someone mentioning the
 [million billion trillion](https://youtu.be/HZmafy_v8g8?t=10) dollar mistake: `null`.
@@ -296,7 +297,7 @@ val rootUser: User = getUser(0)!! // We know it must exist, skip the check.
 val maybeInt: Int? = userInput as? Int // Cafe casts for those that live dangerously.
 ```
 
-#### Disambiguation
+### Disambiguation
 
 Types are a useful tool when trying to solve disambiguation.
 For example, let us look at this simple implementation of a function similar to `setTimeout`.
@@ -390,7 +391,7 @@ suspend fun foo() {
 As you can see, you can still pass the wrong things in the wrong places, if they share the same underlying type.
 If these have instead been `value` classes, it would result in a compilation error.
 
-#### Refactoring
+### Refactoring
 
 Requirements and their implementations always change in a software project.
 We should be prepared to refactor.
@@ -444,7 +445,7 @@ Oversimplification sure, but any other things we might've forgotten would break 
 The same would be achievable with something like a `abstract class BaseEntity(val id:Long)` but I'm
 generally opposed to inheritance and using ORMs.
 
-#### Domain Modelling
+### Domain Modelling
 
 Up until now we have discussed some simple cases, like wrapping values to make sure we don't call functions with
 wrong or missing arguments, to help us refactor, and whatever else.
@@ -600,7 +601,7 @@ fun Iterable<Citizen>.filterEligibleForNewGovernmentProgramStuff(now: LocalDate)
 
 And of course, you can achieve similar things in a loosely-typed language, but you won't have the compile-time safety.
 
-#### Domain Modelling 2: DSL-ish Boogaloo
+### Domain Modelling 2: DSL-ish Boogaloo
 
 Another great advantage of types is that it makes DSLs _(Domain Specific Languages)_ really shine.
 You have finer control over what gets exposed and receive compiler feedback as always.
@@ -627,7 +628,7 @@ tasks.withType<KotlinCompile>().configureEach {
 Another great mention is [kotlinx.html](https://github.com/Kotlin/kotlinx.html), which allows you to use a DLS to
 effectively turn Kotlin into a type-safe, first-party HTML templating engine.
 
-### Don't Overdo It
+## Don't Overdo It
 
 I've been hyping up types _(and for very good reasons)_, but I should also issue a warning that you do not overdo it.
 Everything is good in small doses:
@@ -644,7 +645,7 @@ My advice: start small, focus on the critical path, and test it well.
 See if you get familiar to this approach, and that it gives you _(and your team)_ a return on investment when
 developing.
 
-### Summing Up
+## Summing Up
 
 To sum up what we've learned today: types are extremely useful, and many languages boast about having powerful type
 systems for these reasons.

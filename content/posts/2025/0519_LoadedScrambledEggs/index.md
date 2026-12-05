@@ -1,19 +1,13 @@
 ---
-title: "Loaded Scrambled Eggs"
-description: "Comfort food egg recipe, soft and loaded with goodness."
+title: 'Loaded Scrambled Eggs'
+description: 'Comfort food egg recipe, soft and loaded with goodness.'
 date: 2025-05-19
-thumbnail: eggs6.webp
 series: 'cookbook'
 category: 'cooking'
 tags: [ 'tutorial' ]
 ---
 
-Comfort food egg recipe, soft and loaded with goodness.
-Ideal to clean out things in your fridge.
-
-<!--more-->
-
-# Straight To The Point
+## Straight To The Point
 
 **🥚 Ingredients:**
 - Eggs _(x5)_
@@ -40,9 +34,9 @@ Ideal to clean out things in your fridge.
 - Add spring onions, mix, and finish cooking.
 - Serve on toast; feeds two people.
 
-# The Image Guide
+## The Image Guide
 
-## Mise en place
+### Mise en place
 
 Gather the ingredients.
 I tend to eyeball portions to suit the packaged food.
@@ -66,7 +60,7 @@ If you add chilli peppers, also dice them up more, so they mix better.
 
 {{< figure src="eggs1.webp" alt="Chopped veggies." >}}
 
-## Cooking
+### Cooking
 
 Break the eggs into a cold pan — I prefer a saucepan here.
 _Do not use heat_, or the first eggs will start to cook unevenly.

@@ -1,6 +1,6 @@
 ---
-title: "The MiniPC Revolution"
-description: "Reasons why you should consider breaking your hardware up into MiniPCs."
+title: 'The MiniPC Revolution'
+description: 'Reasons why you should consider breaking your hardware up into MiniPCs.'
 date: 2025-08-24
 series: 'homelab'
 category: 'technology'

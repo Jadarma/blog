@@ -1,8 +1,9 @@
 ---
-title: "Unified Modules For Your Nixfiles"
-description: "How to write dotfile modules for NixOS, nix-darwin, and Home Manager, with an easy mental model and no external dependencies."
+title: 'Unified Modules For Your Nixfiles'
+description: >-
+    How to write dotfile modules for NixOS, nix-darwin, and Home Manager, with an easy mental model and no external
+    dependencies.
 date: 2026-03-20
-thumbnail: thumb.webp
 category: 'technology'
 tags: [ 'nix', 'tutorial' ]
 ---
@@ -15,7 +16,7 @@ After some trials and many errors, here is where I ended up to achieve all three
 
 <!--more-->
 
-# Why I Don't Like the "Standard" Method
+## Why I Don't Like the "Standard" Method
 
 The typical structure of most starter templates[^3] use something like this:
 
@@ -62,7 +63,7 @@ The realization that sealed the deal was when I was trying to point a friend to 
 went: _"Yeah, but it's system module, so go there… no wait…, ahh I think that was a HM thing, scroll up to where it says
 home… yeah now expand the same path for the module, more… uhh… where did I put that again?!"_
 
-# Goals and Criteria
+## Goals and Criteria
 
 There is no such thing as a silver bullet, and preference weighs in heavily to something as personal as your dotfile
 collection.
@@ -107,7 +108,7 @@ If you also align with these goals, it might work for you too:
   that I am in full control of and learn more about Nix as I go.
   I just want a convenient way to use the big three together: nixpkgs, Home Manager, and nix-darwin.
 
-# Visualize The End
+## Visualize The End
 
 A good starting point is to visualize the way you want to use the modules.
 The end goal for me was to have a simple attribute set in my `configuration.nix` that works on any system, kind of like
@@ -156,7 +157,7 @@ In essence, I am building my own DSL that makes sense for me.
 You would do it completely differently, I'm sure.
 But that's the beauty of the versatility that comes with DIY.
 
-# File Structure, Conventions, and Boilerplate
+## File Structure, Conventions, and Boilerplate
 
 The file structure I use looks like this:
 
@@ -205,7 +206,7 @@ This is why I mentioned my dotfiles are single-user, because the `osConfig` is s
 Many modules will be entirely shared via HM anyway, and would only contain a `common.nix` for the options and a
 `home.nix` for configuration, like the `bat` example above.
 
-# Automatic Imports
+## Automatic Imports
 
 On a more complex module we would have up to four files we need to import, but that is tedious work and prone to errors.
 I know everyone has, at least once, wondered why their config they copy-pasted wasn't working, only to realize they
@@ -266,7 +267,7 @@ imports = [
 ];
 ```
 
-# Handling System-Specific Divergences
+## Handling System-Specific Divergences
 
 Some things need to be configured differently depending on the platform, that's why we have to _"unify"_ the modules in
 the first place.
@@ -353,7 +354,7 @@ same name.
 This is the main reason we split system modules by files entirely: the intersection between the two platforms' module
 systems is too small to be useful.  
 
-# Handling System-Exclusive Modules
+## Handling System-Exclusive Modules
 
 There are some features or functionality in your modules that can only apply to one system, so the _"unified"_ concept
 doesn't really help.
@@ -394,7 +395,7 @@ Trying to evaluate a configuration with Steam enabled on macOS will error out wi
 Assertions are very helpful, and you can also use them to ensure dependencies without enabling them by default in the
 module _(e.g.: having the module of a GUI app fail the build if no desktop environment exists)_.
 
-# Abstraction Example
+## Abstraction Example
 
 Here's a more interesting example of a module that can make use of this abstraction: containers!
 On NixOS, configuring a local container runtime for development with Docker is a straightforward system option, but on
@@ -450,7 +451,7 @@ Yes, the `mkMerge` is extraneous in the above example but practice forward-think
 Remember this is a shared HM module, so this could also be a place to add convenience shell aliases or what have you for
 both platforms if you want!
 
-# Know When To Stop
+## Know When To Stop
 
 When you hold a hammer, everything looks like a nail, but try to hold off and think what needs abstraction and what can
 be a one-off file you import from a single system.
@@ -463,7 +464,7 @@ Given the absolute state of the hardware market, very unlikely.
 So that is not a unified module, just a `vfio.nix` located as a sibling file to the `configuration.nix` of the only host
 that makes use of it, imported manually — keep everything pragmatic!
 
-# Conclusion
+## Conclusion
 
 I state again that this is not _THE_ way to do it, and I am by no means an advanced Nix user, but I learned a lot by
 playing with this.
