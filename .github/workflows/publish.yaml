@@ -4,8 +4,8 @@ name: 'Publish To GitHub Pages'
 # actions/checkout              - 3d3c42e5aac5ba805825da76410c181273ba90b1 - v7.0.1  - https://github.com/actions/checkout/releases
 # actions/upload-pages-artifact - fc324d3547104276b827a68afc52ff2a11cc49c9 - v5.0.0  - https://github.com/actions/upload-pages-artifact/releases
 # actions/deploy-pages          - 368f82528645a54fb793d4d04e342629a3f51346 - v5.0.1  - https://github.com/actions/deploy-pages/releases
-# cachix/install-nix-action     - 13d8dd58da0234aa297dedd986986ccb8e7f3e24 - v31.11.1- https://github.com/cachix/install-nix-action/releases
-# cachix/cachix-action          - 38b082610b782e7e93e209c35fd730d399dee866 - v17     - https://github.com/cachix/cachix-action/releases
+# cachix/install-nix-action     - 382a9ed9481c7c1f94f68b72ef105b3417c73877 - v32.1.0 - https://github.com/cachix/install-nix-action/releases
+# cachix/cachix-action          - 982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d - v18     - https://github.com/cachix/cachix-action/releases
 
 on:
   push:
@@ -21,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 'Install Nix'
-        uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877
       - name: 'Configure Cachix'
-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
         with:
           name: devenv
       - name: 'Install devenv.sh'
